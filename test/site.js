@@ -65,11 +65,16 @@ const check = (ok, msg, extra) => {
   const missingShots = shotFiles.filter((f) => !fs.existsSync(path.join(ROOT, f)));
   check(missingShots.length === 0, `alla ${shotFiles.length} bilder finns`, missingShots);
   check(slugs.length === new Set(slugs).size, 'inga dubbletter');
-  check(cfg.featured.every((s) => slugs.includes(s)), 'bildspelets projekt finns', cfg.featured);
+  check([...cfg.pinned, ...cfg.featured].every((s) => slugs.includes(s)), 'bildspelets projekt finns', cfg.featured);
 
-  // Projekten är sorterade med senast uppdaterade först
-  const dates = cfg.projects.map((p) => p.updated);
-  check(dates.every((d, i) => i === 0 || dates[i - 1] >= d), 'senast uppdaterade först');
+  // Kladd, Kinora och Lodestone visas först, sedan resten med senast uppdaterade först
+  check(slugs.slice(0, 3).join() === 'kladd-text-editor,kinora,lodestone', 'Kladd, Kinora och Lodestone först', slugs.slice(0, 3));
+  const dates = cfg.projects.slice(cfg.pinned.length).map((p) => p.updated);
+  check(dates.every((d, i) => i === 0 || dates[i - 1] >= d), 'resten med senast uppdaterade först');
+  const cardOrder = await page.$$eval('.card', (c) => c.slice(0, 3).map((x) => x.dataset.slug));
+  check(cardOrder.join() === 'kladd-text-editor,kinora,lodestone', 'de tre första korten', cardOrder);
+  const picks = await page.$$eval('.pick span', (s) => s.slice(0, 3).map((x) => x.textContent));
+  check(picks.join() === 'Kladd,Kinora,Lodestone', 'bildspelet börjar med Kladd, Kinora och Lodestone', picks);
 
   // Projekt som ska vara borta: privata repon, forkar och utbildningens repon
   const repos = cfg.projects.map((p) => p.repo.toLowerCase());
@@ -92,7 +97,7 @@ const check = (ok, msg, extra) => {
   }));
   check(en.lang === 'en' && en.title.includes('Games, apps and browsers') && en.nav === 'Projects', 'engelska som standard', en.title);
   check(en.cards === slugs.length, `${en.cards} projektkort`);
-  check(en.h1 === 'The Enchanted Wilds', 'första utvalda projektet visas', en.h1);
+  check(en.h1 === 'Kladd', 'första utvalda projektet visas', en.h1);
   check(en.empty.length === 0, 'ingen tom text', en.empty);
   check(en.stats[0] === String(slugs.length), 'siffran för antal projekt stämmer', en.stats);
   check(en.langs >= 5, `${en.langs} språk i språkraden`);
@@ -116,7 +121,7 @@ const check = (ok, msg, extra) => {
   // Bildspelet: väljaren byter utvalt projekt
   await page.click('.pick[data-i="2"]');
   const h2 = await page.textContent('#feat h1');
-  check(h2 === (await page.evaluate(() => window.__site.TEXT.en.projects[window.__site.CONFIG.featured[2]].name)), 'väljaren byter utvalt projekt', h2);
+  check(h2 === (await page.evaluate(() => window.__site.TEXT.en.projects[window.__site.HERO_SLUGS[2]].name)), 'väljaren byter utvalt projekt', h2);
 
   // Filter: typ och språk
   await page.click('.filter[data-f="browser"]');

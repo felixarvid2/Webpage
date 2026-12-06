@@ -447,7 +447,7 @@ const TEXT = {
 };
 
 /* =====================================================================
-   CONFIG  –  projekten (senast uppdaterade först), bilder och länkar
+   CONFIG  –  projekten (senast uppdaterade först, men de i pinned allra först), bilder och länkar
    Privata repon, forkar och repon från utbildningen är inte med. Repon med flera
    projekt (Html-spel, test, cli-games) visas som ett kort per projekt.
    ===================================================================== */
@@ -460,7 +460,9 @@ const CONFIG = {
   langColors: { Rust: '#dea584', TypeScript: '#3178c6', JavaScript: '#f1e05a', HTML: '#e34c26', Python: '#3572a5', Kotlin: '#a97bff', Java: '#b07219' },
   platforms: 4,
   // Ordningen i bildspelet (de mest bildstarka först)
-  featured: ['enchanted-wilds', 'aether-iron', 'apex-drift', 'thor-survivors', 'hearthside-life', 'ashen-crown', 'swahn-chatt', 'krypta', 'lyktbararen', 'kinora', 'tiny-dungeon', 'ashfall'],
+  // Visas först, i den här ordningen, både bland korten och i bildspelet
+  pinned: ['kladd-text-editor', 'kinora', 'lodestone'],
+  featured: ['enchanted-wilds', 'aether-iron', 'apex-drift', 'thor-survivors', 'hearthside-life', 'ashen-crown', 'swahn-chatt', 'krypta', 'lyktbararen', 'tiny-dungeon', 'ashfall'],
   projects: [
     { slug: 'kinora', repo: 'Kinora', kind: 'app', lang: 'Rust', accent: '#e879f9', updated: '2026-12-06',
       shots: ['home', 'film', 'movies'] },
@@ -531,7 +533,10 @@ const repoPath = (p) => `felixarvid2/${p.repo}` + (p.dir || p.file ? `/${p.dir |
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const HEROES = CONFIG.featured.map((slug) => CONFIG.projects.find((p) => p.slug === slug));
+// De fästa projekten först, resten i datumordning
+const pinRank = (p) => { const i = CONFIG.pinned.indexOf(p.slug); return i < 0 ? CONFIG.pinned.length : i; };
+CONFIG.projects.sort((a, b) => pinRank(a) - pinRank(b) || b.updated.localeCompare(a.updated));
+const HEROES = [...CONFIG.pinned, ...CONFIG.featured.filter((s) => !CONFIG.pinned.includes(s))].map((slug) => CONFIG.projects.find((p) => p.slug === slug));
 
 /* Huvudlänken: spela, webbsida, ladda ner, annars koden på GitHub */
 function mainLink(p) {
@@ -846,7 +851,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
 // Felsökning och test
-window.__site = { TEXT, CONFIG, LANG, HERO, GRID, setLanguage, toggleLanguage, repoUrl, mainLink };
+window.__site = { TEXT, CONFIG, LANG, HERO, GRID, setLanguage, toggleLanguage, repoUrl, mainLink, HERO_SLUGS: HEROES.map((p) => p.slug) };
 </script>
 </body>
 </html>

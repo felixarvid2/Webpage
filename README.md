@@ -42,7 +42,9 @@ All data finns i `index.html`:
 
 1. Lägg till projektet i `CONFIG.projects` (sorterat på `updated`, nyast först): `slug`, `repo`, `kind`
    (`game`, `app`, `browser` eller `tools`), `lang`, `accent`, `updated`, `shots` och vid behov `link`
-   (`play`, `site` eller `download`), och `dir` eller `file` om projektet ligger i ett repo med flera projekt. Lägg det i `CONFIG.featured` om det ska vara med i bildspelet.
+   (`play`, `site` eller `download`), och `dir` eller `file` om projektet ligger i ett repo med flera projekt.
+   Projekten i `CONFIG.pinned` (i dag Kladd, Kinora och Lodestone) visas alltid först, både bland korten och i
+   bildspelet. Lägg det i `CONFIG.featured` om det ska vara med i bildspelet.
 2. Skriv texterna i `TEXT.en.projects` och `TEXT.sv.projects`.
 3. Lägg bilderna i `img/<slug>/<namn>.jpg` (1280×720). Skärmdumpar från repot beskärs till 16:9; projekt utan
    skärmdumpar får en omslagsbild från `tools/covers.js` (`node tools/covers.js <mapp med råbilder>`).
