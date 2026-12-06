@@ -76,6 +76,9 @@ const check = (ok, msg, extra) => {
   const banned = ['nvt26-felix', 'krabba-passet', 'krabba-spelet-rust', 'grupparbete-python-', 'python-exercises', 'lektionv3',
     'assets', 'apis', 'freespace-html', 'eget-repo', 'swahn-chat', 'rea', 'gsrecomp', 'anoxrtx', 'qindiegl', 'python-koans'];
   check(!repos.some((r) => banned.includes(r)), 'inga privata repon, forkar eller kursrepon', repos.filter((r) => banned.includes(r)));
+  // Kursprojekt inne i test-repot (Nordviks nät, VLAN-verktyget) och dubbletten av Tiny Dungeon är inte med
+  const dirs = cfg.projects.filter((p) => p.repo === 'test').map((p) => p.dir || p.file);
+  check(!dirs.some((d) => ['nordvik', 'vlan-tool-rs', 'tiny-dungeon', 'assets', 'Claude'].includes(d)), 'inga kursprojekt eller dubbletter ur test', dirs);
 
   // Text och språk: engelska som standard
   const en = await page.evaluate(() => ({
@@ -95,9 +98,20 @@ const check = (ok, msg, extra) => {
   check(en.langs >= 5, `${en.langs} språk i språkraden`);
   check(en.main.every((h, i) => {
     const p = cfg.projects[i];
-    return p.link ? h.startsWith(p.link.url) : h === 'https://github.com/felixarvid2/' + p.repo;
+    const code = 'https://github.com/felixarvid2/' + p.repo + (p.dir ? '/tree/main/' + p.dir : p.file ? '/blob/main/' + p.file : '');
+    return p.link ? h.startsWith(p.link.url) : h === code;
   }), 'huvudknapparna pekar rätt', en.main);
-  check(en.main.includes('https://felixarvid2.github.io/Html-spel/?lang=en'), 'Html-spel öppnas på samma språk');
+  check(en.main.includes('https://felixarvid2.github.io/Html-spel/apex-drift/?lang=en'), 'Html-spelen öppnas på samma språk');
+
+  // Repon med flera projekt visas som ett kort per projekt, inte som hela repot
+  for (const [repo, n] of [['Html-spel', 7], ['test', 4], ['cli-games', 2]]) {
+    const parts = cfg.projects.filter((p) => p.repo === repo);
+    check(parts.length === n && parts.every((p) => p.dir || p.file), `${repo}: ${n} kort, ett per projekt`, parts.map((p) => p.slug));
+  }
+  const paths = await page.$$eval('.card .alt', (a) => a.map((x) => x.textContent));
+  check(paths.includes('felixarvid2/Html-spel/lyktbararen') && paths.includes('felixarvid2/test/Dungeondice.html'), 'korten visar sökvägen i repot');
+  const gh = await page.$eval('#project-coriolis .card-foot a.btn-main', (a) => a.href);
+  check(gh === 'https://github.com/felixarvid2/cli-games/tree/main/coriolis', 'koden länkar till projektets mapp', gh);
 
   // Bildspelet: väljaren byter utvalt projekt
   await page.click('.pick[data-i="2"]');
@@ -148,11 +162,11 @@ const check = (ok, msg, extra) => {
   const sv = await page.evaluate(() => ({
     lang: document.documentElement.lang, title: document.title, nav: document.querySelector('[data-t="navProjects"]').textContent,
     filter: document.querySelector('.filter[data-f="game"]').textContent, stored: localStorage.getItem('webpage.lang'),
-    html: [...document.querySelectorAll('.card a.btn-main')].map((a) => a.getAttribute('href')).find((h) => h.includes('Html-spel'))
+    html: [...document.querySelectorAll('.card a.btn-main')].map((a) => a.getAttribute('href')).find((h) => h.includes('Html-spel/apex-drift'))
   }));
   check(sv.lang === 'sv' && sv.title.includes('Spel, appar') && sv.nav === 'Projekt' && sv.filter.startsWith('Spel'), 'L byter till svenska', sv);
   check(sv.stored === 'sv', 'språket sparas i localStorage');
-  check(sv.html === 'https://felixarvid2.github.io/Html-spel/?lang=sv', 'Html-spel öppnas på svenska', sv.html);
+  check(sv.html === 'https://felixarvid2.github.io/Html-spel/apex-drift/?lang=sv', 'Html-spelen öppnas på svenska', sv.html);
   await page.reload({ waitUntil: 'networkidle' });
   check(await page.evaluate(() => document.documentElement.lang) === 'sv', 'svenska finns kvar efter omladdning');
   await page.evaluate(() => window.__site.setLanguage('en'));

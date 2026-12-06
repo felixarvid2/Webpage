@@ -362,9 +362,7 @@ const TEXT = {
       'lodestone': { name: 'Lodestone', genre: 'Browser engine · Rust', pitch: 'A new browser engine written from scratch. HTML and CSS parsing, the DOM, style, layout with flexbox and grid, and painting, all in this repository.', tags: ['Rust', 'tiny-skia', '2 300+ tests'] },
       'ferrite': { name: 'Ferrite', genre: 'Web browser · Linux', pitch: 'A desktop web browser with its own interface on top of Chromium: tabs, history, bookmarks, ad blocking, Proton Pass logins and AI control over MCP.', tags: ['Rust', 'CEF', 'SQLite', 'MCP'] },
       'swahn-chatt': { name: 'Swahn Chat', genre: 'Messenger · Android', pitch: 'A private messenger for the family. The server runs on a Raspberry Pi and messages are end-to-end encrypted, so the server never sees what you write.', tags: ['Kotlin', 'E2EE', 'self-hosted', 'Raspberry Pi'] },
-      'html-spel': { name: 'Html-spel', genre: 'Browser games · 7 games', pitch: 'Seven 3D browser games, each in a single HTML file: racing, tactics, tower defense, a CRPG and more. Models, textures and music are made in code.', tags: ['three.js', 'Web Audio', 'GLSL', 'Playwright'] },
       'ashfall-fps': { name: 'ASHFALL: SLAGWIRE', genre: 'FPS roguelite · Browser', pitch: 'A first-person horde shooter in the refinery of Kharos IV. Draft cards that change your weapons, swear a Weapon Pact and cut the relay before the Lumen reaches orbit.', tags: ['TypeScript', 'three.js', 'Rapier', 'Vite'] },
-      'test': { name: 'Project workshop', genre: 'Monorepo · Games and tools', pitch: 'Smaller games, tools and experiments in one place: a rune roguelike, a dice game, an internet speed watchdog and an EPUB fixer for an e-reader.', tags: ['HTML', 'JavaScript', 'Rust', 'Python'] },
       'enchanted-wilds': { name: 'The Enchanted Wilds', genre: 'Action adventure · Browser', pitch: 'A colourful third-person fantasy adventure. Explore five regions, fight goblins and crystal sprites, beat four bosses and lift the Hollow King’s curse.', tags: ['TypeScript', 'three.js', 'touch controls', 'autosave'] },
       'claude-skills': { name: 'claude-skills', genre: 'AI tooling · Claude Code', pitch: 'Skills for Claude Code collected from these projects: three.js pitfalls, WebGL testing in Playwright, game UI, releases and parallel agent builds.', tags: ['Claude Code', 'skills', 'Markdown'] },
       'kladd-text-editor': { name: 'Kladd', genre: 'Text editor · Desktop', pitch: 'A calm text editor for Linux, Windows and macOS. Markdown, Word documents with real pages, PDF, code with language servers, Git and a Vim mode.', tags: ['Rust', 'Markdown', '.docx', 'LSP'] },
@@ -373,7 +371,19 @@ const TEXT = {
       'ashfall': { name: 'Ashfall', genre: 'Action RPG · Browser', pitch: 'A dark sci-fi action RPG in a ruined mining colony. Four classes, five regions, loot worth chasing and an endgame with rifts and world bosses.', tags: ['TypeScript', 'three.js', 'AYN Thor', 'gamepad'] },
       'thor-survivors': { name: 'ASHFALL: Lumen Tide', genre: 'Survivors-like · Android', pitch: 'Survive 30 minutes in a mining colony taken over by the light. The weapons fire on their own, you move and choose upgrades. Made for the dual-screen AYN Thor.', tags: ['Java', 'Android', 'two screens', 'roguelite'] },
       'tiny-dungeon': { name: 'Tiny Dungeon', genre: 'Auto-battler · Browser', pitch: 'A portrait pixel-art roguelite. Your hero attacks on its own: clear a room, pick one of three upgrades and choose the next door. Every fifth room is a boss.', tags: ['TypeScript', 'Phaser', 'pixel art', 'portrait'] },
-      'cli-games': { name: 'cli-games', genre: 'Terminal games · Python', pitch: 'Two games for the terminal: CINDERSPIRE, a deckbuilding roguelike, and CORIOLIS, space trading and combat in an 80×24 window.', tags: ['Python', 'curses', 'no dependencies'] }
+      'apex-drift': { name: 'Apex Drift', genre: 'Arcade racing · 3 tracks', pitch: 'Drift through dusk-lit corners to charge your boost, overtake five AI rivals and beat the checkpoint clock on a coast road, in a neon city and over a snowy pass.', tags: ['three.js', 'bloom', 'synthwave', 'touch controls'] },
+      'aether-iron': { name: 'Aether & Iron', genre: 'CRPG · 2 acts · 5 endings', pitch: 'Steam engines meet magick. Talk your way through skill checks, fight in real time or in turns, craft gadgets and bombs, recruit companions and choose one of five endings.', tags: ['three.js', 'weather', 'voiced dialogue', '3 save slots'] },
+      'ashen-crown': { name: 'Ashen Crown', genre: 'Action RPG · 3 bosses', pitch: 'Pick one of three classes, loot weapons with random affixes and fight through three zones to recover the shards of the shattered crown.', tags: ['three.js', 'shadows', 'generative music', 'loot'] },
+      'bastion-protocol': { name: 'Bastion Protocol', genre: 'Tower defense · 10 waves', pitch: 'Build and upgrade three kinds of tower along a glowing energy path and hold the crystal core against geometric drones. Then try endless mode.', tags: ['three.js', 'bloom', 'EMP pulse', 'endless mode'] },
+      'cinder-brass': { name: 'Cinder & Brass', genre: 'Turn-based tactics · 5 rooms', pitch: 'Every enemy shows its next attack on the floor. Push them into the abyss, into pillars, traps and each other.', tags: ['three.js', 'turn-based', 'push puzzles'] },
+      'fracture': { name: 'FRACTURE', genre: 'Arcade runner · 5 sectors', pitch: 'Steer an energy core through a fractured dimension drawn entirely by a ray-marching shader. Grab shards, fly through rings and reach the portal.', tags: ['GLSL', 'SDF ray marching', 'touch controls'] },
+      'lyktbararen': { name: 'Lanternbearer', genre: 'Puzzle · 3 levels', pitch: 'Carry a lantern across floating ruins, light the rune pillars, push blocks onto plates and wake the sleeping bridges.', tags: ['three.js', 'Web Audio', 'isometric'] },
+      'rune': { name: 'Rune', genre: 'Roguelike puzzle · Browser', pitch: 'A rune roguelike in the spirit of Balatro. Place runes on a 5×5 altar, form patterns and chase broken combinations with 150 relics.', tags: ['JavaScript', 'no build step', 'mobile', 'autosave'] },
+      'dungeon-dice': { name: 'Dungeon Dice Deluxe', genre: 'Dice roguelike · Browser', pitch: 'A dice game in a single HTML file. Roll, hold and score combos to beat each blind, then go endless, collect achievements and unlock dice skins.', tags: ['HTML', 'one file', 'achievements', 'dice skins'] },
+      'fartvakt': { name: 'Fartvakt', genre: 'Speed monitor · Linux', pitch: 'Measures the internet speed automatically on a chosen Wi-Fi network, saves every result and warns you when the speed differs clearly from normal.', tags: ['Python', 'GTK 4', 'libadwaita', '.deb'] },
+      'xteink-epub': { name: 'xteink-epub', genre: 'EPUB tool · CLI and Android', pitch: 'Adapts EPUB books for the Xteink X4 Pro e-reader: baseline JPEG images sized for 480×800, cleaned-up books and a folder watch mode. Also an Android app.', tags: ['Python', 'Kotlin', 'Pillow', 'lxml'] },
+      'cinderspire': { name: 'CINDERSPIRE', genre: 'Deckbuilder roguelike · Terminal', pitch: 'A Hearthstone-like deckbuilder roguelike for the terminal. Play minions, buff and trade them, and climb three acts with five classes.', tags: ['Python', 'curses', 'no dependencies'] },
+      'coriolis': { name: 'CORIOLIS', genre: 'Space trading · Terminal', pitch: 'Elite-style space trading and combat in an 80×24 terminal: ten galaxies, 3D flight with pitch and roll, manual docking, pirates, police and a living market.', tags: ['Python', 'curses', 'procedural galaxies'] }
     }
   },
   sv: {
@@ -410,9 +420,7 @@ const TEXT = {
       'lodestone': { name: 'Lodestone', genre: 'Webbläsarmotor · Rust', pitch: 'En ny webbläsarmotor skriven från grunden. Tolkning av HTML och CSS, DOM, stil, layout med flexbox och grid samt ritning, allt i det här repot.', tags: ['Rust', 'tiny-skia', '2 300+ tester'] },
       'ferrite': { name: 'Ferrite', genre: 'Webbläsare · Linux', pitch: 'En webbläsare för skrivbordet med eget gränssnitt ovanpå Chromium: flikar, historik, bokmärken, reklamblockering, inloggning med Proton Pass och AI-styrning via MCP.', tags: ['Rust', 'CEF', 'SQLite', 'MCP'] },
       'swahn-chatt': { name: 'Swahn Chat', genre: 'Chattapp · Android', pitch: 'En privat chattapp för familjen. Servern körs på en Raspberry Pi och meddelandena är krypterade hela vägen, så servern ser aldrig vad du skriver.', tags: ['Kotlin', 'E2EE', 'egen server', 'Raspberry Pi'] },
-      'html-spel': { name: 'Html-spel', genre: 'Webbläsarspel · 7 spel', pitch: 'Sju 3D-spel för webbläsaren, vart och ett i en enda HTML-fil: racing, taktik, tower defense, ett rollspel med mera. Modeller, texturer och musik skapas i koden.', tags: ['three.js', 'Web Audio', 'GLSL', 'Playwright'] },
       'ashfall-fps': { name: 'ASHFALL: SLAGWIRE', genre: 'FPS-roguelite · Webbläsare', pitch: 'En förstapersonsskjutare mot horder i raffinaderiet på Kharos IV. Välj kort som ändrar vapnen, svär en vapenpakt och kapa reläet innan Lumen når omloppsbanan.', tags: ['TypeScript', 'three.js', 'Rapier', 'Vite'] },
-      'test': { name: 'Projektverkstad', genre: 'Monorepo · Spel och verktyg', pitch: 'Mindre spel, verktyg och experiment på ett ställe: ett runbaserat roguelike, ett tärningsspel, en fartvakt för internet och ett verktyg som anpassar EPUB-filer för en e-läsare.', tags: ['HTML', 'JavaScript', 'Rust', 'Python'] },
       'enchanted-wilds': { name: 'The Enchanted Wilds', genre: 'Actionäventyr · Webbläsare', pitch: 'Ett färgglatt fantasyäventyr i tredje person. Utforska fem regioner, slåss mot troll och kristallväsen, besegra fyra bossar och bryt den ihålige kungens förbannelse.', tags: ['TypeScript', 'three.js', 'pekkontroller', 'autosparning'] },
       'claude-skills': { name: 'claude-skills', genre: 'AI-verktyg · Claude Code', pitch: 'Skills för Claude Code som samlats från de här projekten: fallgropar i three.js, WebGL-test med Playwright, spelgränssnitt, releaser och parallella agentbyggen.', tags: ['Claude Code', 'skills', 'Markdown'] },
       'kladd-text-editor': { name: 'Kladd', genre: 'Texteditor · Skrivbord', pitch: 'En lugn texteditor för Linux, Windows och macOS. Markdown, Word-dokument med riktiga sidor, PDF, kod med språkservrar, Git och ett Vim-läge.', tags: ['Rust', 'Markdown', '.docx', 'LSP'] },
@@ -421,14 +429,27 @@ const TEXT = {
       'ashfall': { name: 'Ashfall', genre: 'Action-rollspel · Webbläsare', pitch: 'Ett mörkt sci-fi-actionrollspel i en förstörd gruvkoloni. Fyra klasser, fem regioner, byte värt att jaga och ett slutspel med rifts och världsbossar.', tags: ['TypeScript', 'three.js', 'AYN Thor', 'handkontroll'] },
       'thor-survivors': { name: 'ASHFALL: Lumen Tide', genre: 'Survivors-spel · Android', pitch: 'Överlev 30 minuter i en gruvkoloni som tagits över av ljuset. Vapnen skjuter själva, du rör dig och väljer uppgraderingar. Gjort för AYN Thor med två skärmar.', tags: ['Java', 'Android', 'två skärmar', 'roguelite'] },
       'tiny-dungeon': { name: 'Tiny Dungeon', genre: 'Auto-battler · Webbläsare', pitch: 'Ett roguelite i pixelgrafik och stående format. Hjälten anfaller själv: rensa ett rum, välj en av tre uppgraderingar och nästa dörr. Vart femte rum är en boss.', tags: ['TypeScript', 'Phaser', 'pixelgrafik', 'stående'] },
-      'cli-games': { name: 'cli-games', genre: 'Terminalspel · Python', pitch: 'Två spel för terminalen: CINDERSPIRE, ett roguelike med kortlek, och CORIOLIS, rymdhandel och strid i ett fönster på 80×24 tecken.', tags: ['Python', 'curses', 'inga beroenden'] }
+      'apex-drift': { name: 'Apex Drift', genre: 'Arkadracing · 3 banor', pitch: 'Drifta genom kurvorna i skymningen för att ladda boost, kör om fem AI-förare och slå checkpoint-klockan längs kusten, i en neonstad och över ett snöigt bergspass.', tags: ['three.js', 'bloom', 'synthwave', 'pekkontroller'] },
+      'aether-iron': { name: 'Eter & Järn', genre: 'Rollspel · 2 akter · 5 slut', pitch: 'Ångteknik möter magi. Prata dig fram med färdighetsprov, strid i realtid eller turordning, tillverka prylar och bomber, värva följeslagare och välj ett av fem slut.', tags: ['three.js', 'väder', 'röster i dialogen', '3 sparplatser'] },
+      'ashen-crown': { name: 'Askkronan', genre: 'Action-rollspel · 3 bossar', pitch: 'Välj en av tre klasser, plocka vapen med slumpade egenskaper och slå dig igenom tre zoner för att hämta skärvorna av den krossade kronan.', tags: ['three.js', 'skuggor', 'generativ musik', 'byte'] },
+      'bastion-protocol': { name: 'Bastion Protocol', genre: 'Tower defense · 10 vågor', pitch: 'Bygg och uppgradera tre sorters torn längs en lysande energibana och skydda kristallkärnan mot geometriska drönare. Prova sedan oändligt läge.', tags: ['three.js', 'bloom', 'EMP-puls', 'oändligt läge'] },
+      'cinder-brass': { name: 'Glöd & Mässing', genre: 'Turordningstaktik · 5 rum', pitch: 'Varje fiende visar sin nästa attack på golvet. Knuffa ner dem i avgrunden, in i pelare, fällor och varandra.', tags: ['three.js', 'turordning', 'knuffpussel'] },
+      'fracture': { name: 'FRACTURE', genre: 'Arkadspel · 5 sektorer', pitch: 'Styr en energikärna genom en sprucken dimension som ritas helt av en ray marching-shader. Samla skärvor, flyg genom ringar och nå portalen.', tags: ['GLSL', 'SDF ray marching', 'pekkontroller'] },
+      'lyktbararen': { name: 'Lyktbäraren', genre: 'Pussel · 3 banor', pitch: 'Bär en lykta över svävande ruiner, tänd runpelarna, flytta block till tryckplattorna och väck de sovande broarna.', tags: ['three.js', 'Web Audio', 'isometriskt'] },
+      'rune': { name: 'Rune', genre: 'Roguelike-pussel · Webbläsare', pitch: 'Ett runbaserat roguelike i Balatros anda. Placera runor på ett altare med 5×5 rutor, bilda mönster och jaga sjuka kombinationer med 150 reliker.', tags: ['JavaScript', 'inget byggsteg', 'mobil', 'autosparning'] },
+      'dungeon-dice': { name: 'Dungeon Dice Deluxe', genre: 'Tärningsroguelike · Webbläsare', pitch: 'Ett tärningsspel i en enda HTML-fil. Kasta, håll och få kombinationer för att klara varje blind, spela sedan oändligt, samla achievements och lås upp tärningsskins.', tags: ['HTML', 'en fil', 'achievements', 'tärningsskins'] },
+      'fartvakt': { name: 'Fartvakt', genre: 'Hastighetsmätare · Linux', pitch: 'Mäter internethastigheten automatiskt på ett valt wifi-nätverk, sparar varje mätning och varnar när hastigheten avviker tydligt från det normala.', tags: ['Python', 'GTK 4', 'libadwaita', '.deb'] },
+      'xteink-epub': { name: 'xteink-epub', genre: 'EPUB-verktyg · CLI och Android', pitch: 'Anpassar EPUB-böcker för e-läsaren Xteink X4 Pro: JPEG-bilder i rätt format för 480×800, städade böcker och ett läge som bevakar en mapp. Finns också som Android-app.', tags: ['Python', 'Kotlin', 'Pillow', 'lxml'] },
+      'cinderspire': { name: 'CINDERSPIRE', genre: 'Kortleksroguelike · Terminal', pitch: 'Ett roguelike med kortlek i Hearthstone-stil för terminalen. Spela ut varelser, förstärk och byt dem, och klättra genom tre akter med fem klasser.', tags: ['Python', 'curses', 'inga beroenden'] },
+      'coriolis': { name: 'CORIOLIS', genre: 'Rymdhandel · Terminal', pitch: 'Rymdhandel och strid i Elite-stil i en terminal på 80×24 tecken: tio galaxer, 3D-flygning med tipp och roll, dockning för hand, pirater, polis och en levande marknad.', tags: ['Python', 'curses', 'procedurgalaxer'] }
     }
   }
 };
 
 /* =====================================================================
    CONFIG  –  projekten (senast uppdaterade först), bilder och länkar
-   Privata repon, forkar och repon från utbildningen är inte med.
+   Privata repon, forkar och repon från utbildningen är inte med. Repon med flera
+   projekt (Html-spel, test, cli-games) visas som ett kort per projekt.
    ===================================================================== */
 const GH = 'https://github.com/felixarvid2/';
 const CONFIG = {
@@ -439,7 +460,7 @@ const CONFIG = {
   langColors: { Rust: '#dea584', TypeScript: '#3178c6', JavaScript: '#f1e05a', HTML: '#e34c26', Python: '#3572a5', Kotlin: '#a97bff', Java: '#b07219' },
   platforms: 4,
   // Ordningen i bildspelet (de mest bildstarka först)
-  featured: ['enchanted-wilds', 'html-spel', 'thor-survivors', 'hearthside-life', 'swahn-chatt', 'krypta', 'kinora', 'tiny-dungeon', 'ashfall', 'kladd-text-editor'],
+  featured: ['enchanted-wilds', 'aether-iron', 'apex-drift', 'thor-survivors', 'hearthside-life', 'ashen-crown', 'swahn-chatt', 'krypta', 'lyktbararen', 'kinora', 'tiny-dungeon', 'ashfall'],
   projects: [
     { slug: 'kinora', repo: 'Kinora', kind: 'app', lang: 'Rust', accent: '#e879f9', updated: '2026-12-06',
       shots: ['home', 'film', 'movies'] },
@@ -449,30 +470,50 @@ const CONFIG = {
       shots: ['window'] },
     { slug: 'swahn-chatt', repo: 'swahn-chatt', kind: 'app', lang: 'Kotlin', accent: '#2dd4bf', updated: '2026-12-06',
       shots: ['phones', 'tablet', 'media'], link: { type: 'download', url: GH + 'swahn-chatt/releases/latest' } },
-    { slug: 'html-spel', repo: 'Html-spel', kind: 'game', lang: 'HTML', accent: '#ffc46b', updated: '2026-12-05',
-      shots: ['apex-drift', 'site', 'aether-iron', 'ashen-crown', 'lyktbararen'], link: { type: 'play', url: 'https://felixarvid2.github.io/Html-spel/', lang: true } },
+    { slug: 'apex-drift', repo: 'Html-spel', dir: 'apex-drift', kind: 'game', lang: 'HTML', accent: '#ff7ab0', updated: '2026-12-05',
+      shots: ['screenshot', 'city', 'frost', 'title'], link: { type: 'play', url: 'https://felixarvid2.github.io/Html-spel/apex-drift/', lang: true } },
+    { slug: 'aether-iron', repo: 'Html-spel', dir: 'aether-iron', kind: 'game', lang: 'HTML', accent: '#e2b467', updated: '2026-12-05',
+      shots: ['screenshot', 'dialogue', 'combat', 'undercity', 'skydock', 'whisperwood'], link: { type: 'play', url: 'https://felixarvid2.github.io/Html-spel/aether-iron/', lang: true } },
     { slug: 'ashfall-fps', repo: 'ashfall-fps', kind: 'game', lang: 'TypeScript', accent: '#facc15', updated: '2026-12-04',
       shots: ['arsenal', 'refinery'] },
-    { slug: 'test', repo: 'test', kind: 'tools', lang: 'HTML', accent: '#22d3ee', updated: '2026-12-02',
-      shots: ['workshop'], link: { type: 'site', url: 'https://felixarvid2.github.io/test/' } },
+    { slug: 'ashen-crown', repo: 'Html-spel', dir: 'ashen-crown', kind: 'game', lang: 'HTML', accent: '#6fe6ff', updated: '2026-12-04',
+      shots: ['screenshot', 'camp', 'forest', 'boss-orynfall', 'boss-malgrith'], link: { type: 'play', url: 'https://felixarvid2.github.io/Html-spel/ashen-crown/', lang: true } },
     { slug: 'enchanted-wilds', repo: 'enchanted-wilds', kind: 'game', lang: 'TypeScript', accent: '#a3e635', updated: '2026-12-02',
       shots: ['village', 'castle', 'swamp', 'combat', 'inventory'] },
     { slug: 'claude-skills', repo: 'claude-skills', kind: 'tools', lang: 'Python', accent: '#e8875f', updated: '2026-12-02',
       shots: ['skills'] },
     { slug: 'kladd-text-editor', repo: 'kladd-text-editor', kind: 'app', lang: 'Rust', accent: '#7dd3fc', updated: '2026-12-02',
       shots: ['dark', 'light'], link: { type: 'download', url: GH + 'kladd-text-editor/releases/latest' } },
+    { slug: 'bastion-protocol', repo: 'Html-spel', dir: 'bastion-protocol', kind: 'game', lang: 'HTML', accent: '#55e0ff', updated: '2026-12-02',
+      shots: ['screenshot'], link: { type: 'play', url: 'https://felixarvid2.github.io/Html-spel/bastion-protocol/', lang: true } },
+    { slug: 'cinder-brass', repo: 'Html-spel', dir: 'cinder-brass', kind: 'game', lang: 'HTML', accent: '#ff8a4c', updated: '2026-12-02',
+      shots: ['screenshot', 'preview', 'bellows', 'title'], link: { type: 'play', url: 'https://felixarvid2.github.io/Html-spel/cinder-brass/', lang: true } },
+    { slug: 'fracture', repo: 'Html-spel', dir: 'fracture', kind: 'game', lang: 'HTML', accent: '#ff5fd9', updated: '2026-12-02',
+      shots: ['screenshot'], link: { type: 'play', url: 'https://felixarvid2.github.io/Html-spel/fracture/', lang: true } },
+    { slug: 'lyktbararen', repo: 'Html-spel', dir: 'lyktbararen', kind: 'game', lang: 'HTML', accent: '#ffc46b', updated: '2026-12-02',
+      shots: ['screenshot', 'portal', 'bana2', 'bana3'], link: { type: 'play', url: 'https://felixarvid2.github.io/Html-spel/lyktbararen/', lang: true } },
     { slug: 'krypta', repo: 'krypta', kind: 'game', lang: 'JavaScript', accent: '#f87171', updated: '2026-11-28',
       shots: ['title', 'boss', 'cards'] },
     { slug: 'hearthside-life', repo: 'Hearthside_life', kind: 'game', lang: 'TypeScript', accent: '#fdba74', updated: '2026-11-21',
       shots: ['home', 'pond', 'spring', 'creator'], link: { type: 'download', url: GH + 'Hearthside_life/releases/latest' } },
+    { slug: 'xteink-epub', repo: 'test', dir: 'xteink-epub', kind: 'tools', lang: 'Python', accent: '#cbd5e1', updated: '2026-11-19',
+      shots: ['convert'] },
     { slug: 'ashfall', repo: 'Ashfall', kind: 'game', lang: 'TypeScript', accent: '#fb923c', updated: '2026-11-17',
       shots: ['classes', 'bosses'], link: { type: 'download', url: GH + 'Ashfall/releases/latest' } },
     { slug: 'thor-survivors', repo: 'thor-survivors', kind: 'game', lang: 'Java', accent: '#4ade80', updated: '2026-11-11',
       shots: ['title', 'refinery', 'bastion', 'xenomant', 'mines'], link: { type: 'download', url: GH + 'thor-survivors/releases/latest' } },
     { slug: 'tiny-dungeon', repo: 'tiny-dungeon', kind: 'game', lang: 'TypeScript', accent: '#c084fc', updated: '2026-11-11',
       shots: ['hero', 'fights', 'menu'] },
-    { slug: 'cli-games', repo: 'cli-games', kind: 'game', lang: 'Python', accent: '#fbbf24', updated: '2026-10-31',
-      shots: ['terminals'] }
+    { slug: 'coriolis', repo: 'cli-games', dir: 'coriolis', kind: 'game', lang: 'Python', accent: '#4ade80', updated: '2026-10-31',
+      shots: ['flight'] },
+    { slug: 'fartvakt', repo: 'test', dir: 'fartvakt', kind: 'app', lang: 'Python', accent: '#38bdf8', updated: '2026-10-30',
+      shots: ['dark', 'overview', 'deviations'], link: { type: 'download', url: GH + 'test/raw/main/fartvakt/dist/fartvakt_1.3.0_all.deb' } },
+    { slug: 'cinderspire', repo: 'cli-games', dir: 'cinderspire', kind: 'game', lang: 'Python', accent: '#fbbf24', updated: '2026-10-30',
+      shots: ['combat'] },
+    { slug: 'rune', repo: 'test', dir: 'rune', kind: 'game', lang: 'JavaScript', accent: '#fbbf24', updated: '2026-10-05',
+      shots: ['altar', 'trials', 'menu'], link: { type: 'play', url: 'https://felixarvid2.github.io/test/rune/' } },
+    { slug: 'dungeon-dice', repo: 'test', file: 'Dungeondice.html', kind: 'game', lang: 'HTML', accent: '#a78bfa', updated: '2026-10-04',
+      shots: ['roll', 'menu'], link: { type: 'play', url: 'https://felixarvid2.github.io/test/Dungeondice.html' } }
   ],
   filters: ['all', 'game', 'app', 'browser', 'tools']
 };
@@ -484,7 +525,9 @@ const LANG = { current: window.__siteLang === 'sv' ? 'sv' : 'en' };
 const t = (key) => TEXT[LANG.current][key] ?? TEXT.en[key];
 const projText = (slug) => TEXT[LANG.current].projects[slug];
 const shotUrl = (p, name) => `img/${p.slug}/${name}.jpg`;
-const repoUrl = (p) => GH + p.repo;
+// Ett projekt kan vara ett helt repo, en mapp (dir) eller en fil (file) i ett repo med flera projekt
+const repoUrl = (p) => GH + p.repo + (p.dir ? `/tree/main/${p.dir}` : p.file ? `/blob/main/${p.file}` : '');
+const repoPath = (p) => `felixarvid2/${p.repo}` + (p.dir || p.file ? `/${p.dir || p.file}` : '');
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -549,7 +592,7 @@ const HERO = {
     $('feat').innerHTML =
       `<div class="feat-meta anim">${badgesHtml(p)}<span class="chip accent">${esc(tx.genre)}</span><span class="chip">${langDot(p.lang)}${esc(p.lang)}</span></div>` +
       `<h1 class="anim">${esc(tx.name)}</h1>` +
-      `<p class="alt anim">felixarvid2/${esc(p.repo)}</p>` +
+      `<p class="alt anim">${esc(repoPath(p))}</p>` +
       `<p class="pitch anim">${esc(tx.pitch)}</p>` +
       `<div class="actions anim">${mainBtn(p, 'btn-main')}` +
       `<a class="btn btn-ghost" href="#project-${p.slug}" data-goto="${p.slug}">${ICON.down}<span>${esc(t('details'))}</span></a></div>`;
@@ -598,7 +641,7 @@ const GRID = {
         <div class="body">
           <div class="genre"></div>
           <h3><a class="title" href="${repoUrl(p)}"></a></h3>
-          <div class="alt">felixarvid2/${esc(p.repo)}</div>
+          <div class="alt">${esc(repoPath(p))}</div>
           <div class="updated">${langDot(p.lang)}<span>${esc(p.lang)}</span><span aria-hidden="true">·</span><span class="date"></span></div>
           <p class="pitch"></p>
           <div class="tags"></div>
@@ -803,7 +846,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
 // Felsökning och test
-window.__site = { TEXT, CONFIG, LANG, HERO, GRID, setLanguage, toggleLanguage };
+window.__site = { TEXT, CONFIG, LANG, HERO, GRID, setLanguage, toggleLanguage, repoUrl, mainLink };
 </script>
 </body>
 </html>
