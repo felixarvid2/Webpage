@@ -25,13 +25,24 @@ Alla publika repon på [github.com/felixarvid2](https://github.com/felixarvid2) 
   python-exercises, lektionv3),
 - profil-README:n (felixarvid2), den här sidan, och Ferrite-gecko, som i dag har samma innehåll som Lodestone.
 
+Repon som innehåller flera projekt visas som ett kort per projekt i stället för ett kort för hela repot:
+
+| Repo | Kort |
+|---|---|
+| Html-spel | Apex Drift, Aether & Iron, Ashen Crown, Bastion Protocol, Cinder & Brass, FRACTURE, Lyktbäraren |
+| test | Rune, Dungeon Dice Deluxe, Fartvakt, xteink-epub (inte Nordviks nät och VLAN-verktyget, som hör till utbildningen, och inte kopian av Tiny Dungeon, som har ett eget repo) |
+| cli-games | CINDERSPIRE, CORIOLIS |
+
+Ett sådant projekt får `dir` (mappen) eller `file` (filen) i `CONFIG.projects`, så att kortet visar sökvägen och
+länkar till rätt mapp på GitHub.
+
 ## Lägga till eller ändra ett projekt
 
 All data finns i `index.html`:
 
 1. Lägg till projektet i `CONFIG.projects` (sorterat på `updated`, nyast först): `slug`, `repo`, `kind`
    (`game`, `app`, `browser` eller `tools`), `lang`, `accent`, `updated`, `shots` och vid behov `link`
-   (`play`, `site` eller `download`). Lägg det i `CONFIG.featured` om det ska vara med i bildspelet.
+   (`play`, `site` eller `download`), och `dir` eller `file` om projektet ligger i ett repo med flera projekt. Lägg det i `CONFIG.featured` om det ska vara med i bildspelet.
 2. Skriv texterna i `TEXT.en.projects` och `TEXT.sv.projects`.
 3. Lägg bilderna i `img/<slug>/<namn>.jpg` (1280×720). Skärmdumpar från repot beskärs till 16:9; projekt utan
    skärmdumpar får en omslagsbild från `tools/covers.js` (`node tools/covers.js <mapp med råbilder>`).

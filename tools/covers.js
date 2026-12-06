@@ -95,27 +95,28 @@ const COVERS = {
         <div style="margin:22px auto 0;width:520px;height:48px;border-radius:24px;background:#14163a;border:1px solid rgba(140,155,255,.3)"></div></div>
       </div>
     </div>` },
-  'cli-games/terminals': { a: '#f59e0b', b: '#22c55e', bg: '#080806', html: `
-    <div class="win" style="left:40px;top:40px;width:760px;height:500px"><div class="bar"><i></i><i></i><i></i><span>python3 play_cinderspire.py</span></div>
-      <pre class="mono" style="padding:14px 16px;font-size:11.4px;line-height:1.32;color:#fbbf24">${esc(read('cli-games/cinder.txt'))}</pre></div>
-    <div class="win" style="left:500px;top:250px;width:740px;height:430px"><div class="bar"><i></i><i></i><i></i><span>python3 play_coriolis.py</span></div>
-      <pre class="mono" style="padding:14px 16px;font-size:11.4px;line-height:1.32;color:#4ade80">${esc(read('cli-games/coriolis.txt'))}</pre></div>` },
   'claude-skills/skills': { a: '#d97757', b: '#f59e0b', bg: '#0c0806', html: `
     <div class="win" style="left:90px;top:60px;width:1100px;height:600px"><div class="bar"><i></i><i></i><i></i><span>~/.claude/skills</span></div>
       <pre class="mono" style="padding:20px 24px;font-size:15px;line-height:1.6;color:#e7d3c8"><span style="color:#d97757">$</span> ls skills/ | wc -l
 <span style="color:#fbbf24">${read('claude-skills/list.txt').trim().split('\n').length}</span>
 <span style="color:#d97757">$</span> ls skills/
 ${(() => { const n = read('claude-skills/list.txt').trim().split('\n'); const col = 3, rows = Math.ceil(n.length / col); let s = ''; for (let r = 0; r < Math.min(rows, 14); r++) { for (let c = 0; c < col; c++) { const v = n[c * rows + r] || ''; s += v.padEnd(36).slice(0, 36); } s += '\n'; } return esc(s); })()}</pre></div>` },
-  'test/workshop': { a: '#22d3ee', b: '#a3e635', bg: '#05090c', html: `
-    <div class="win" style="left:90px;top:60px;width:1100px;height:600px"><div class="bar"><i></i><i></i><i></i><span>felixarvid2/test</span></div>
-      <pre class="mono" style="padding:26px 30px;font-size:21px;line-height:1.75;color:#cbd5e1"><span style="color:#22d3ee">$</span> tree -L 1
-.
-├── <span style="color:#a3e635">rune/</span>              <span style="color:#64748b"># rune roguelike, 150 relics</span>
-├── <span style="color:#a3e635">tiny-dungeon/</span>      <span style="color:#64748b"># pixel-art auto-battler</span>
-├── <span style="color:#fbbf24">Dungeondice.html</span>   <span style="color:#64748b"># dice game in one file</span>
-├── <span style="color:#a3e635">fartvakt/</span>          <span style="color:#64748b"># internet speed watchdog</span>
-├── <span style="color:#a3e635">xteink-epub/</span>       <span style="color:#64748b"># EPUB fixer for an e-reader</span>
-└── <span style="color:#a3e635">assets/</span>            <span style="color:#64748b"># shared models, sounds, icons</span></pre></div>` }
+  'cinderspire/combat': { a: '#f59e0b', b: '#ef4444', bg: '#0a0806', html: `
+    <div class="win" style="left:150px;top:55px;width:980px;height:610px"><div class="bar"><i></i><i></i><i></i><span>python3 play_cinderspire.py</span></div>
+      <pre class="mono" style="padding:16px 22px;font-size:14.6px;line-height:1.38;color:#fbbf24">${esc(read('cli-games/cinder.txt'))}</pre></div>` },
+  'coriolis/flight': { a: '#22c55e', b: '#0ea5e9', bg: '#05080a', html: `
+    <div class="win" style="left:150px;top:55px;width:980px;height:610px"><div class="bar"><i></i><i></i><i></i><span>python3 play_coriolis.py</span></div>
+      <pre class="mono" style="padding:16px 22px;font-size:14.6px;line-height:1.38;color:#4ade80">${esc(read('cli-games/coriolis.txt'))}</pre></div>` },
+  'xteink-epub/convert': { a: '#94a3b8', b: '#22d3ee', bg: '#07090c', html: `
+    <style>.reader{position:absolute;left:150px;top:70px;width:340px;height:580px;border-radius:28px;background:#1d1f24;border:1px solid rgba(255,255,255,.16);padding:26px 22px 60px;box-shadow:0 40px 80px -20px #000}
+    .ink{width:100%;height:100%;background:#d9d9d2;border-radius:4px;padding:34px 26px;font-family:Georgia,"DejaVu Serif",serif;color:#2b2b2b}
+    .ink h4{font-size:22px;margin-bottom:18px}.ink i{display:block;height:9px;background:#6b6b66;border-radius:2px;margin:11px 0;opacity:.75}</style>
+    <div class="reader"><div class="ink"><h4>Chapter 1</h4>${'<i></i>'.repeat(16).replace(/<i><\/i>/g, (m, o) => `<i style="width:${88 + ((o * 7) % 12)}%"></i>`)}</div></div>
+    <div class="win" style="left:560px;top:150px;width:620px;height:340px"><div class="bar"><i></i><i></i><i></i><span>xteink-epub</span></div>
+      <pre class="mono" style="padding:22px 24px;font-size:17px;line-height:1.75;color:#cbd5e1"><span style="color:#22d3ee">$</span> xteink-epub book.epub
+<span style="color:#64748b">  images → baseline JPEG, 480×800, grey</span>
+<span style="color:#64748b">  fonts, CSS and table of contents checked</span>
+<span style="color:#a3e635">✓</span> book.xteink.epub</pre></div>` }
 };
 
 (async () => {
