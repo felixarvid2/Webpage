@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>felixarvid2 · Games, apps and browsers</title>
+<meta name="description" content="Every public project by felixarvid2 on GitHub: browser and Android games, desktop apps, a private messenger and two web browsers written in Rust.">
+<meta name="theme-color" content="#07080d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="felixarvid2 · Games, apps and browsers">
+<meta property="og:description" content="Every public project by felixarvid2 on GitHub, newest first.">
+<meta property="og:image" content="https://felixarvid2.github.io/Webpage/img/enchanted-wilds/village.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffc46b'/%3E%3Cstop offset='1' stop-color='%234fe3d0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='14' y='14' width='36' height='36' rx='6' transform='rotate(45 32 32)' fill='url(%23g)'/%3E%3Crect x='25' y='25' width='14' height='14' rx='2' transform='rotate(45 32 32)' fill='%2307080d'/%3E%3C/svg%3E">
+<script>
+  // Språk: engelska som standard, svenska som val (?lang=sv, knappen SV/EN eller tangenten L)
+  (function () {
+    var m = /[?&]lang=(en|sv)\b/.exec(location.search), l = m ? m[1] : null;
+    try { l = l || localStorage.getItem('webpage.lang'); } catch (e) { /* privat läge */ }
+    window.__siteLang = l === 'sv' ? 'sv' : 'en';
+    document.documentElement.lang = window.__siteLang;
+  })();
+</script>
+<style>
+  :root {
+    --bg: #07080d; --bg2: #0c0e16; --panel: #11141e; --panel2: #161a26;
+    --ink: #eef1f7; --muted: #9aa3b5; --dim: #6b7385; --line: rgba(255, 255, 255, 0.08);
+    --amber: #ffc46b; --teal: #4fe3d0; --accent: var(--amber);
+    --radius: 18px; --max: 1240px;
+    --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+  .eyebrow { font: 600 12px/1.4 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); }
+
+  /* Bakgrund: svävande glöd */
+  #motes { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.9; }
+  main, header, footer { position: relative; z-index: 1; }
+
+  /* ---------- Toppmeny ---------- */
+  .top { position: fixed; top: 0; left: 0; right: 0; z-index: 20; transition: background .3s, border-color .3s, backdrop-filter .3s; border-bottom: 1px solid transparent; }
+  .top.solid { background: rgba(7, 8, 13, 0.78); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border-bottom-color: var(--line); }
+  .top .wrap { display: flex; align-items: center; gap: 18px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 11px; min-height: 44px; text-decoration: none; font-weight: 800; letter-spacing: -0.01em; font-size: 18px; }
+  .brand-mark { width: 26px; height: 26px; position: relative; flex: none; }
+  .brand-mark::before, .brand-mark::after { content: ""; position: absolute; inset: 3px; border-radius: 5px; transform: rotate(45deg); }
+  .brand-mark::before { background: linear-gradient(135deg, var(--amber), var(--teal)); box-shadow: 0 0 22px rgba(255, 196, 107, 0.45); }
+  .brand-mark::after { inset: 9px; border-radius: 2px; background: var(--bg); }
+  .brand small { font: 500 11px var(--mono); color: var(--dim); letter-spacing: 0.08em; margin-left: 2px; }
+  .nav { display: flex; gap: 4px; margin-left: auto; align-items: center; }
+  .nav a, .nav button { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; padding: 9px 12px; border-radius: 10px; background: none; border: 0; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; gap: 7px; transition: color .2s, background .2s; }
+  .nav a:hover, .nav button:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+  .nav .pill { border: 1px solid var(--line); color: var(--ink); font: 600 12px var(--mono); letter-spacing: 0.08em; }
+  .nav svg { width: 17px; height: 17px; }
+  @media (max-width: 720px) { .nav .hide-sm { display: none; } .brand small { display: none; } }
+
+  /* ---------- Hjälte med utvalt projekt ---------- */
+  .hero { position: relative; min-height: min(92vh, 860px); display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
+  .hero-slides { position: absolute; inset: 0; z-index: -2; background: #000; }
+  .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
+  .hero-slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
+  .hero-slide.on { opacity: 1; }
+  .hero-slide.on img { animation: kenburns 9s ease-out forwards; }
+  @keyframes kenburns { from { transform: scale(1.12) translate(1.5%, 1%); } to { transform: scale(1.02) translate(0, 0); } }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(7, 8, 13, 0.95) 0%, rgba(7, 8, 13, 0.72) 34%, rgba(7, 8, 13, 0.1) 70%),
+      linear-gradient(0deg, var(--bg) 0%, rgba(7, 8, 13, 0.55) 26%, rgba(7, 8, 13, 0) 55%),
+      linear-gradient(180deg, rgba(7, 8, 13, 0.7) 0%, rgba(7, 8, 13, 0) 18%); }
+  .hero-inner { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; padding: 120px 0 34px; }
+  .hero-intro { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; color: var(--muted); font-size: 15px; }
+  .hero-intro .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 12px var(--teal); flex: none; }
+  .feat { max-width: 600px; min-height: 290px; }
+  .feat-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .feat h1 { margin: 0 0 6px; font-size: clamp(40px, 6.4vw, 80px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 850; text-shadow: 0 4px 40px rgba(0, 0, 0, 0.6); }
+  .feat .alt { color: var(--muted); font: 500 14px var(--mono); margin: 0 0 16px; min-height: 1em; }
+  .feat p.pitch { font-size: clamp(16px, 1.6vw, 19px); color: #d7dce7; margin: 0 0 26px; max-width: 540px; text-shadow: 0 2px 20px rgba(0, 0, 0, 0.7); }
+  .feat .anim { animation: rise .7s cubic-bezier(.2, .8, .2, 1) both; }
+  .feat .anim:nth-child(2) { animation-delay: .05s; } .feat .anim:nth-child(3) { animation-delay: .1s; } .feat .anim:nth-child(4) { animation-delay: .15s; } .feat .anim:nth-child(5) { animation-delay: .2s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .15s, box-shadow .25s, background .2s, border-color .2s; white-space: nowrap; }
+  .btn svg { width: 16px; height: 16px; flex: none; }
+  .btn:active { transform: scale(0.97); }
+  .btn-main { background: var(--accent); color: #0b0b10; box-shadow: 0 8px 30px -8px var(--accent); }
+  .btn-main:hover { box-shadow: 0 10px 42px -6px var(--accent); transform: translateY(-1px); }
+  .btn-ghost { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.14); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; font: 600 11px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); color: #dfe4ee; white-space: nowrap; }
+  .chip.active { background: var(--amber); border-color: transparent; color: #1a1205; }
+  .chip.accent { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .chip .ldot, .lang .ldot, .updated .ldot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+
+  /* Väljaren: små bilder av de utvalda projekten */
+  .picker { display: flex; gap: 10px; margin-top: 40px; overflow-x: auto; scrollbar-width: none; padding: 4px 2px 6px; scroll-snap-type: x mandatory; }
+  .picker::-webkit-scrollbar { display: none; }
+  .pick { position: relative; flex: 0 0 auto; width: 150px; aspect-ratio: 16 / 9; border-radius: 11px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); padding: 0; cursor: pointer; background: #000; opacity: 0.6; transition: opacity .25s, transform .25s, border-color .25s; scroll-snap-align: start; }
+  .pick img { width: 100%; height: 100%; object-fit: cover; }
+  .pick span { position: absolute; left: 8px; bottom: 7px; right: 8px; z-index: 1; font-size: 11.5px; font-weight: 700; text-align: left; text-shadow: 0 1px 6px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pick::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, 0.75), transparent 60%); }
+  .pick:hover { opacity: 0.9; }
+  .pick.on { opacity: 1; border-color: var(--accent); transform: translateY(-3px); }
+  .pick i { position: absolute; left: 0; top: 0; height: 3px; width: 0; background: var(--accent); z-index: 2; }
+  .pick.on i { animation: fill var(--slide, 7s) linear forwards; }
+  .hero.paused .pick.on i { animation-play-state: paused; }
+  @keyframes fill { to { width: 100%; } }
+  @media (max-width: 720px) {
+    .hero { min-height: 0; }
+    .hero::before { background: linear-gradient(0deg, var(--bg) 0%, rgba(7, 8, 13, 0.82) 45%, rgba(7, 8, 13, 0.35) 75%, rgba(7, 8, 13, 0.75) 100%); }
+    .hero-inner { padding-top: 96px; }
+    .feat { min-height: 0; }
+    .pick { width: 124px; }
+  }
+
+  /* ---------- Om + siffror + språk ---------- */
+  .about { padding: 70px 0 30px; }
+  .about .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 50px; align-items: end; }
+  .about h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.06; letter-spacing: -0.03em; margin: 12px 0 0; font-weight: 800; }
+  .about h2 em { font-style: normal; background: linear-gradient(90deg, var(--amber), var(--teal)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .about p { color: var(--muted); font-size: 17px; margin: 0; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 46px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; }
+  .stat { background: rgba(12, 14, 22, 0.88); padding: 22px 24px; }
+  .stat b { display: block; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.03em; line-height: 1.1; font-weight: 800; }
+  .stat span { color: var(--muted); font-size: 14px; }
+  .langs { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); background: rgba(12, 14, 22, 0.88); padding: 20px 24px 18px; }
+  .langs-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; font-size: 14px; color: var(--muted); }
+  .langs-head small { font: 500 12px var(--mono); color: var(--dim); }
+  .lang-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; gap: 2px; background: rgba(255, 255, 255, 0.04); }
+  .lang-bar i { display: block; height: 100%; transition: opacity .2s; }
+  .lang-bar.picked i:not(.on) { opacity: 0.25; }
+  .lang-list { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 14px; }
+  .lang { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); color: var(--muted); font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all .2s; }
+  .lang small { font: 600 11px var(--mono); color: var(--dim); }
+  .lang:hover { color: var(--ink); border-color: rgba(255, 255, 255, 0.2); }
+  .lang[aria-pressed="true"] { background: var(--ink); color: #0b0b10; border-color: var(--ink); }
+  .lang[aria-pressed="true"] small { color: #545a68; }
+  @media (max-width: 860px) { .about .wrap { grid-template-columns: 1fr; gap: 18px; } .stats { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .langs-head { flex-direction: column; gap: 2px; } }
+
+  /* ---------- Projekten ---------- */
+  .projects { padding: 60px 0 40px; scroll-margin-top: 60px; }
+  .projects-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+  .projects-head h2 { margin: 10px 0 0; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.03em; line-height: 1.1; font-weight: 800; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter { min-height: 40px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all .2s; }
+  .filter small { font: 600 11px var(--mono); color: var(--dim); }
+  .filter:hover { color: var(--ink); border-color: rgba(255, 255, 255, 0.2); }
+  .filter[aria-pressed="true"] { background: var(--ink); color: #0b0b10; border-color: var(--ink); }
+  .filter[aria-pressed="true"] small { color: #545a68; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  @media (max-width: 1060px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; gap: 18px; } }
+
+  .card { position: relative; display: flex; flex-direction: column; border-radius: var(--radius); background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); overflow: hidden; transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s, border-color .35s; scroll-margin-top: 90px; }
+  .card:hover, .card:focus-within { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 50%, transparent); box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent); }
+  .card.flash { animation: flash 1.6s ease; }
+  @keyframes flash { 0%, 100% { box-shadow: none; } 25% { box-shadow: 0 0 0 3px var(--accent), 0 0 60px -10px var(--accent); } }
+  .card.hidden { display: none; }
+  .shot { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease, transform .8s cubic-bezier(.2, .8, .2, 1); }
+  .shot img.on { opacity: 1; }
+  .card:hover .shot img.on { transform: scale(1.045); }
+  .shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(12, 14, 22, 0.75), transparent 45%); pointer-events: none; }
+  .bars { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; gap: 4px; z-index: 2; opacity: 0; transition: opacity .3s; }
+  .card:hover .bars { opacity: 1; }
+  .bars i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.3); }
+  .bars i.on { background: #fff; }
+  .badges { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 6px; z-index: 2; flex-wrap: wrap; }
+  .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .genre { font: 600 11.5px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+  .card h3 { margin: 6px 0 2px; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; font-weight: 800; }
+  .card h3 a { text-decoration: none; }
+  .card h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; } /* hela kortet är klickbart */
+  .card .alt { color: var(--dim); font: 500 12.5px var(--mono); min-height: 1em; }
+  .card p { color: var(--muted); margin: 10px 0 14px; font-size: 15px; line-height: 1.55; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-bottom: 16px; }
+  .tags span { font: 500 11.5px var(--mono); color: var(--dim); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+  .card-foot { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .card-foot .btn { min-height: 40px; padding: 0 16px; font-size: 14px; position: relative; z-index: 2; }
+  .card-foot .more { margin-left: auto; position: relative; z-index: 2; color: var(--muted); font-size: 13.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 4px; min-height: 40px; }
+  .card-foot .more:hover { color: var(--ink); }
+  .card-foot .more svg { width: 15px; height: 15px; }
+  .card-foot .more[hidden] { display: none; }
+  .updated { font: 500 12px var(--mono); color: var(--dim); display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+  .empty { display: none; color: var(--muted); padding: 30px 0; }
+
+  /* ---------- Så jobbar jag ---------- */
+  .how { padding: 70px 0 40px; scroll-margin-top: 60px; }
+  .how h2 { font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.03em; line-height: 1.1; margin: 10px 0 12px; font-weight: 800; }
+  .how > .wrap > p { color: var(--muted); max-width: 640px; margin: 0 0 34px; font-size: 17px; }
+  .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .feature { padding: 24px 22px; border-radius: var(--radius); border: 1px solid var(--line); background: rgba(17, 20, 30, 0.75); }
+  .feature .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 16px; background: linear-gradient(135deg, rgba(255, 196, 107, 0.18), rgba(79, 227, 208, 0.14)); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--amber); }
+  .feature .ico svg { width: 22px; height: 22px; }
+  .feature h3 { margin: 0 0 6px; font-size: 17px; letter-spacing: -0.01em; }
+  .feature p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .code { margin-top: 18px; border-radius: var(--radius); border: 1px solid var(--line); background: #0a0c12; overflow: hidden; }
+  .code-bar { display: flex; gap: 7px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); font: 500 12px var(--mono); color: var(--dim); }
+  .code-bar i { width: 11px; height: 11px; border-radius: 50%; background: #2a2f3c; }
+  .code-bar span { margin-left: 8px; }
+  .code pre { margin: 0; padding: 18px 20px; overflow-x: auto; font: 13.5px/1.7 var(--mono); color: #b9c1d3; }
+  .code .k { color: #ff9fcf; } .code .s { color: var(--amber); } .code .c { color: #5d6678; } .code .f { color: var(--teal); }
+  @media (max-width: 1000px) { .features { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
+
+  /* ---------- Sidfot ---------- */
+  footer { padding: 50px 0 60px; margin-top: 50px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 30px; align-items: center; justify-content: space-between; }
+  footer a { color: var(--ink); text-decoration: none; }
+  footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  footer kbd { font: 600 11px var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; color: var(--ink); }
+  .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="motes" aria-hidden="true"></canvas>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="felixarvid2">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>felixarvid2</span><small data-t="brandTag"></small>
+    </a>
+    <nav class="nav" data-t-aria="navLabel">
+      <a class="hide-sm" href="#projects" data-t="navProjects"></a>
+      <a class="hide-sm" href="#how" data-t="navHow"></a>
+      <button id="btn-random" type="button" data-t-title="randomTitle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/></svg>
+        <span class="hide-sm" data-t="random"></span>
+      </button>
+      <a class="hide-sm" href="https://github.com/felixarvid2" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+      </a>
+      <button class="pill" id="btn-lang" type="button" data-t="langShort" data-t-title="langKey" data-t-aria="langName"></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Utvalt projekt: bildspel -->
+  <section class="hero" id="hero" data-t-aria="heroLabel">
+    <div class="hero-slides" id="hero-slides"></div>
+    <div class="hero-inner">
+      <div class="hero-intro"><span class="dot" aria-hidden="true"></span><span id="hero-intro"></span></div>
+      <div class="feat" id="feat" aria-live="polite"></div>
+      <div class="picker" id="picker" role="tablist" data-t-aria="pickerLabel"></div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="wrap reveal">
+      <div>
+        <div class="eyebrow" data-t="aboutEyebrow"></div>
+        <h2 data-t-html="aboutTitle"></h2>
+      </div>
+      <p data-t="aboutText"></p>
+    </div>
+    <div class="wrap reveal">
+      <div class="stats" id="stats"></div>
+      <div class="langs">
+        <div class="langs-head"><span data-t="langsTitle"></span><small data-t="langsHint"></small></div>
+        <div class="lang-bar" id="lang-bar" aria-hidden="true"></div>
+        <div class="lang-list" id="lang-list" role="group" data-t-aria="langsTitle"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <div class="projects-head">
+        <div>
+          <div class="eyebrow" data-t="projectsEyebrow"></div>
+          <h2 data-t="projectsTitle"></h2>
+        </div>
+        <div class="filters" id="filters" role="group" data-t-aria="filterLabel"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" data-t="empty"></p>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="eyebrow" data-t="howEyebrow"></div>
+      <h2 data-t="howTitle"></h2>
+      <p data-t="howText"></p>
+      <div class="features" id="features"></div>
+      <div class="code reveal" aria-hidden="true">
+        <div class="code-bar"><i></i><i></i><i></i><span>~/projects</span></div>
+<pre><span class="c">// one HTML file, Vite + three.js, Rust, Kotlin, Java, Python + curses</span>
+<span class="k">$</span> node <span class="s">html-spel/apex-drift/test/play.js</span>      <span class="c"># a robot plays every level</span>
+<span class="k">$</span> cargo test <span class="f">--workspace</span>                      <span class="c"># Lodestone: thousands of engine tests</span>
+<span class="k">$</span> npm run <span class="f">build</span> &amp;&amp; npm run <span class="f">preview</span>            <span class="c"># Enchanted Wilds, Ashfall, SLAGWIRE</span>
+<span class="k">$</span> ./gradlew <span class="f">assembleRelease</span>                   <span class="c"># Swahn Chat and Lumen Tide for Android</span></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div data-t-html="footNote"></div>
+    <div class="foot-links">
+      <a href="https://github.com/felixarvid2" data-t="footProfile"></a>
+      <a href="https://github.com/felixarvid2/Webpage" data-t="footSource"></a>
+      <a href="#top" data-t="footTop"></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+'use strict';
+/* =====================================================================
+   TEXT  –  all text på sidan; engelska är standard, svenska ett val
+   ===================================================================== */
+const TEXT = {
+  en: {
+    docTitle: 'felixarvid2 · Games, apps and browsers',
+    brandTag: 'PROJECTS',
+    navLabel: 'Main menu', navProjects: 'Projects', navHow: 'How I build',
+    random: 'Random', randomTitle: 'Show a random project',
+    langShort: 'SV', langName: 'På svenska', langKey: 'På svenska (L)',
+    heroLabel: 'Featured project', pickerLabel: 'Choose a featured project',
+    heroIntro: (n) => `${n} open projects on GitHub. Games, apps and two web browsers.`,
+    open: { play: 'Play', site: 'Website', download: 'Download', code: 'View code' },
+    details: 'Details', github: 'GitHub', active: 'Active',
+    updated: (d) => `Updated ${d}`,
+    aboutEyebrow: 'Hobby projects, all open source',
+    aboutTitle: 'From one-file games to <em>a browser engine</em>.',
+    aboutText: 'Games for the browser, the terminal and Android, desktop apps for Linux, a private messenger for the family and two web browsers written in Rust. Everything here is public on GitHub, with a README that says what works today.',
+    stats: (s) => [[String(s.projects), 'public projects'], [String(s.games), 'games, from 2D pixel art to 3D'], [String(s.languages), 'programming languages'], [String(s.platforms), 'platforms: web, Android, Linux, Windows']],
+    langsTitle: 'Main language per project', langsHint: 'Click a language to filter',
+    projectsEyebrow: 'The collection', projectsTitle: 'All projects',
+    filterLabel: 'Filter by kind', empty: 'No projects match this filter.',
+    kinds: { all: 'All', game: 'Games', app: 'Apps', browser: 'Browsers', tools: 'Tools' },
+    howEyebrow: 'Under the hood', howTitle: 'How the projects are built',
+    howText: 'Every project starts with a clear goal and ends with tests that prove it works. Most of them are built together with AI coding agents.',
+    features: [
+      ['bot', 'Built with AI agents', 'Most projects are made together with Claude Code. What worked is saved as reusable skills in claude-skills.'],
+      ['check', 'Tested, not assumed', 'Playwright plays the games level by level, and cargo test checks the engines. Each README lists what has been verified.'],
+      ['layers', 'The right stack', 'A single HTML file when that is enough. Vite and three.js for bigger games, Rust for engines and desktop apps, Kotlin for Android.'],
+      ['device', 'Runs where you are', 'In the browser, on Android and the dual-screen AYN Thor, on the Linux desktop and on a Raspberry Pi server.']
+    ],
+    footNote: 'All projects are public on GitHub. Press <kbd>L</kbd> for Swedish.',
+    footProfile: 'GitHub profile', footSource: 'Source of this page', footTop: 'Back to top',
+    projects: {
+      'kinora': { name: 'Kinora', genre: 'Media center · Desktop', pitch: 'A local-first media center. Play almost any file or stream with libmpv and turn your folders into a movie, TV and music library. No account, no cloud.', tags: ['Rust', 'Tauri 2', 'React', 'libmpv', 'SQLite'] },
+      'lodestone': { name: 'Lodestone', genre: 'Browser engine · Rust', pitch: 'A new browser engine written from scratch. HTML and CSS parsing, the DOM, style, layout with flexbox and grid, and painting, all in this repository.', tags: ['Rust', 'tiny-skia', '2 300+ tests'] },
+      'ferrite': { name: 'Ferrite', genre: 'Web browser · Linux', pitch: 'A desktop web browser with its own interface on top of Chromium: tabs, history, bookmarks, ad blocking, Proton Pass logins and AI control over MCP.', tags: ['Rust', 'CEF', 'SQLite', 'MCP'] },
+      'swahn-chatt': { name: 'Swahn Chat', genre: 'Messenger · Android', pitch: 'A private messenger for the family. The server runs on a Raspberry Pi and messages are end-to-end encrypted, so the server never sees what you write.', tags: ['Kotlin', 'E2EE', 'self-hosted', 'Raspberry Pi'] },
+      'html-spel': { name: 'Html-spel', genre: 'Browser games · 7 games', pitch: 'Seven 3D browser games, each in a single HTML file: racing, tactics, tower defense, a CRPG and more. Models, textures and music are made in code.', tags: ['three.js', 'Web Audio', 'GLSL', 'Playwright'] },
+      'ashfall-fps': { name: 'ASHFALL: SLAGWIRE', genre: 'FPS roguelite · Browser', pitch: 'A first-person horde shooter in the refinery of Kharos IV. Draft cards that change your weapons, swear a Weapon Pact and cut the relay before the Lumen reaches orbit.', tags: ['TypeScript', 'three.js', 'Rapier', 'Vite'] },
+      'test': { name: 'Project workshop', genre: 'Monorepo · Games and tools', pitch: 'Smaller games, tools and experiments in one place: a rune roguelike, a dice game, an internet speed watchdog and an EPUB fixer for an e-reader.', tags: ['HTML', 'JavaScript', 'Rust', 'Python'] },
+      'enchanted-wilds': { name: 'The Enchanted Wilds', genre: 'Action adventure · Browser', pitch: 'A colourful third-person fantasy adventure. Explore five regions, fight goblins and crystal sprites, beat four bosses and lift the Hollow King’s curse.', tags: ['TypeScript', 'three.js', 'touch controls', 'autosave'] },
+      'claude-skills': { name: 'claude-skills', genre: 'AI tooling · Claude Code', pitch: 'Skills for Claude Code collected from these projects: three.js pitfalls, WebGL testing in Playwright, game UI, releases and parallel agent builds.', tags: ['Claude Code', 'skills', 'Markdown'] },
+      'kladd-text-editor': { name: 'Kladd', genre: 'Text editor · Desktop', pitch: 'A calm text editor for Linux, Windows and macOS. Markdown, Word documents with real pages, PDF, code with language servers, Git and a Vim mode.', tags: ['Rust', 'Markdown', '.docx', 'LSP'] },
+      'krypta': { name: 'KRYPTA', genre: 'Roguelike FPS · Browser', pitch: 'A Doom-style raycaster roguelike: eight biomes, 14 weapons, 232 cards and seven bosses. Plain JavaScript with no build step and no dependencies.', tags: ['JavaScript', 'canvas', 'raycaster', 'gamepad'] },
+      'hearthside-life': { name: 'Hearthside Life', genre: 'Life simulation · Browser', pitch: 'A cozy life simulation that you build from the ground up. Create a household, design the house and follow everyday life, one choice at a time.', tags: ['TypeScript', 'three.js', 'Android', 'Linux'] },
+      'ashfall': { name: 'Ashfall', genre: 'Action RPG · Browser', pitch: 'A dark sci-fi action RPG in a ruined mining colony. Four classes, five regions, loot worth chasing and an endgame with rifts and world bosses.', tags: ['TypeScript', 'three.js', 'AYN Thor', 'gamepad'] },
+      'thor-survivors': { name: 'ASHFALL: Lumen Tide', genre: 'Survivors-like · Android', pitch: 'Survive 30 minutes in a mining colony taken over by the light. The weapons fire on their own, you move and choose upgrades. Made for the dual-screen AYN Thor.', tags: ['Java', 'Android', 'two screens', 'roguelite'] },
+      'tiny-dungeon': { name: 'Tiny Dungeon', genre: 'Auto-battler · Browser', pitch: 'A portrait pixel-art roguelite. Your hero attacks on its own: clear a room, pick one of three upgrades and choose the next door. Every fifth room is a boss.', tags: ['TypeScript', 'Phaser', 'pixel art', 'portrait'] },
+      'cli-games': { name: 'cli-games', genre: 'Terminal games · Python', pitch: 'Two games for the terminal: CINDERSPIRE, a deckbuilding roguelike, and CORIOLIS, space trading and combat in an 80×24 window.', tags: ['Python', 'curses', 'no dependencies'] }
+    }
+  },
+  sv: {
+    docTitle: 'felixarvid2 · Spel, appar och webbläsare',
+    brandTag: 'PROJEKT',
+    navLabel: 'Huvudmeny', navProjects: 'Projekt', navHow: 'Så bygger jag',
+    random: 'Slumpa', randomTitle: 'Visa ett slumpat projekt',
+    langShort: 'EN', langName: 'In English', langKey: 'In English (L)',
+    heroLabel: 'Utvalt projekt', pickerLabel: 'Välj utvalt projekt',
+    heroIntro: (n) => `${n} öppna projekt på GitHub. Spel, appar och två webbläsare.`,
+    open: { play: 'Spela', site: 'Webbsida', download: 'Ladda ner', code: 'Se koden' },
+    details: 'Mer om projektet', github: 'GitHub', active: 'Aktivt',
+    updated: (d) => `Uppdaterat ${d}`,
+    aboutEyebrow: 'Hobbyprojekt med öppen källkod',
+    aboutTitle: 'Från spel i en enda fil till <em>en webbläsarmotor</em>.',
+    aboutText: 'Spel för webbläsaren, terminalen och Android, skrivbordsappar för Linux, en privat chattapp för familjen och två webbläsare skrivna i Rust. Allt här är öppet på GitHub, med en README som berättar vad som fungerar i dag.',
+    stats: (s) => [[String(s.projects), 'öppna projekt'], [String(s.games), 'spel, från 2D-pixelgrafik till 3D'], [String(s.languages), 'programspråk'], [String(s.platforms), 'plattformar: webb, Android, Linux, Windows']],
+    langsTitle: 'Huvudspråk per projekt', langsHint: 'Klicka på ett språk för att filtrera',
+    projectsEyebrow: 'Samlingen', projectsTitle: 'Alla projekt',
+    filterLabel: 'Filtrera efter typ', empty: 'Inga projekt matchar filtret.',
+    kinds: { all: 'Alla', game: 'Spel', app: 'Appar', browser: 'Webbläsare', tools: 'Verktyg' },
+    howEyebrow: 'Under huven', howTitle: 'Så är projekten byggda',
+    howText: 'Varje projekt börjar med ett tydligt mål och slutar med tester som visar att det fungerar. De flesta byggs tillsammans med AI-agenter som skriver kod.',
+    features: [
+      ['bot', 'Byggt med AI-agenter', 'De flesta projekten görs tillsammans med Claude Code. Det som fungerade sparas som återanvändbara skills i claude-skills.'],
+      ['check', 'Testat, inte antaget', 'Playwright spelar spelen bana för bana och cargo test kontrollerar motorerna. Varje README listar vad som är verifierat.'],
+      ['layers', 'Rätt teknik', 'En enda HTML-fil när det räcker. Vite och three.js för större spel, Rust för motorer och skrivbordsappar, Kotlin för Android.'],
+      ['device', 'Körs där du är', 'I webbläsaren, på Android och AYN Thor med två skärmar, på Linux-skrivbordet och på en Raspberry Pi-server.']
+    ],
+    footNote: 'Alla projekt är öppna på GitHub. Tryck <kbd>L</kbd> för engelska.',
+    footProfile: 'GitHub-profilen', footSource: 'Källkoden till sidan', footTop: 'Till toppen',
+    projects: {
+      'kinora': { name: 'Kinora', genre: 'Mediacenter · Skrivbord', pitch: 'Ett mediacenter som körs lokalt. Spela nästan vilken fil eller ström som helst med libmpv och gör om dina mappar till ett bibliotek med film, tv och musik. Inget konto, inget moln.', tags: ['Rust', 'Tauri 2', 'React', 'libmpv', 'SQLite'] },
+      'lodestone': { name: 'Lodestone', genre: 'Webbläsarmotor · Rust', pitch: 'En ny webbläsarmotor skriven från grunden. Tolkning av HTML och CSS, DOM, stil, layout med flexbox och grid samt ritning, allt i det här repot.', tags: ['Rust', 'tiny-skia', '2 300+ tester'] },
+      'ferrite': { name: 'Ferrite', genre: 'Webbläsare · Linux', pitch: 'En webbläsare för skrivbordet med eget gränssnitt ovanpå Chromium: flikar, historik, bokmärken, reklamblockering, inloggning med Proton Pass och AI-styrning via MCP.', tags: ['Rust', 'CEF', 'SQLite', 'MCP'] },
+      'swahn-chatt': { name: 'Swahn Chat', genre: 'Chattapp · Android', pitch: 'En privat chattapp för familjen. Servern körs på en Raspberry Pi och meddelandena är krypterade hela vägen, så servern ser aldrig vad du skriver.', tags: ['Kotlin', 'E2EE', 'egen server', 'Raspberry Pi'] },
+      'html-spel': { name: 'Html-spel', genre: 'Webbläsarspel · 7 spel', pitch: 'Sju 3D-spel för webbläsaren, vart och ett i en enda HTML-fil: racing, taktik, tower defense, ett rollspel med mera. Modeller, texturer och musik skapas i koden.', tags: ['three.js', 'Web Audio', 'GLSL', 'Playwright'] },
+      'ashfall-fps': { name: 'ASHFALL: SLAGWIRE', genre: 'FPS-roguelite · Webbläsare', pitch: 'En förstapersonsskjutare mot horder i raffinaderiet på Kharos IV. Välj kort som ändrar vapnen, svär en vapenpakt och kapa reläet innan Lumen når omloppsbanan.', tags: ['TypeScript', 'three.js', 'Rapier', 'Vite'] },
+      'test': { name: 'Projektverkstad', genre: 'Monorepo · Spel och verktyg', pitch: 'Mindre spel, verktyg och experiment på ett ställe: ett runbaserat roguelike, ett tärningsspel, en fartvakt för internet och ett verktyg som anpassar EPUB-filer för en e-läsare.', tags: ['HTML', 'JavaScript', 'Rust', 'Python'] },
+      'enchanted-wilds': { name: 'The Enchanted Wilds', genre: 'Actionäventyr · Webbläsare', pitch: 'Ett färgglatt fantasyäventyr i tredje person. Utforska fem regioner, slåss mot troll och kristallväsen, besegra fyra bossar och bryt den ihålige kungens förbannelse.', tags: ['TypeScript', 'three.js', 'pekkontroller', 'autosparning'] },
+      'claude-skills': { name: 'claude-skills', genre: 'AI-verktyg · Claude Code', pitch: 'Skills för Claude Code som samlats från de här projekten: fallgropar i three.js, WebGL-test med Playwright, spelgränssnitt, releaser och parallella agentbyggen.', tags: ['Claude Code', 'skills', 'Markdown'] },
+      'kladd-text-editor': { name: 'Kladd', genre: 'Texteditor · Skrivbord', pitch: 'En lugn texteditor för Linux, Windows och macOS. Markdown, Word-dokument med riktiga sidor, PDF, kod med språkservrar, Git och ett Vim-läge.', tags: ['Rust', 'Markdown', '.docx', 'LSP'] },
+      'krypta': { name: 'KRYPTA', genre: 'Roguelike-FPS · Webbläsare', pitch: 'Ett roguelike i Doom-stil med raycaster: åtta biomer, 14 vapen, 232 kort och sju bossar. Ren JavaScript utan byggsteg och utan beroenden.', tags: ['JavaScript', 'canvas', 'raycaster', 'handkontroll'] },
+      'hearthside-life': { name: 'Hearthside Life', genre: 'Livssimulator · Webbläsare', pitch: 'En mysig livssimulator som du bygger från grunden. Skapa ett hushåll, rita huset och följ vardagen, ett val i taget.', tags: ['TypeScript', 'three.js', 'Android', 'Linux'] },
+      'ashfall': { name: 'Ashfall', genre: 'Action-rollspel · Webbläsare', pitch: 'Ett mörkt sci-fi-actionrollspel i en förstörd gruvkoloni. Fyra klasser, fem regioner, byte värt att jaga och ett slutspel med rifts och världsbossar.', tags: ['TypeScript', 'three.js', 'AYN Thor', 'handkontroll'] },
+      'thor-survivors': { name: 'ASHFALL: Lumen Tide', genre: 'Survivors-spel · Android', pitch: 'Överlev 30 minuter i en gruvkoloni som tagits över av ljuset. Vapnen skjuter själva, du rör dig och väljer uppgraderingar. Gjort för AYN Thor med två skärmar.', tags: ['Java', 'Android', 'två skärmar', 'roguelite'] },
+      'tiny-dungeon': { name: 'Tiny Dungeon', genre: 'Auto-battler · Webbläsare', pitch: 'Ett roguelite i pixelgrafik och stående format. Hjälten anfaller själv: rensa ett rum, välj en av tre uppgraderingar och nästa dörr. Vart femte rum är en boss.', tags: ['TypeScript', 'Phaser', 'pixelgrafik', 'stående'] },
+      'cli-games': { name: 'cli-games', genre: 'Terminalspel · Python', pitch: 'Två spel för terminalen: CINDERSPIRE, ett roguelike med kortlek, och CORIOLIS, rymdhandel och strid i ett fönster på 80×24 tecken.', tags: ['Python', 'curses', 'inga beroenden'] }
+    }
+  }
+};
+
+/* =====================================================================
+   CONFIG  –  projekten (senast uppdaterade först), bilder och länkar
+   Privata repon, forkar och repon från utbildningen är inte med.
+   ===================================================================== */
+const GH = 'https://github.com/felixarvid2/';
+const CONFIG = {
+  langKey: 'webpage.lang',
+  slideSeconds: 7,
+  hoverMs: 1100,
+  activeDays: 3,
+  langColors: { Rust: '#dea584', TypeScript: '#3178c6', JavaScript: '#f1e05a', HTML: '#e34c26', Python: '#3572a5', Kotlin: '#a97bff', Java: '#b07219' },
+  platforms: 4,
+  // Ordningen i bildspelet (de mest bildstarka först)
+  featured: ['enchanted-wilds', 'html-spel', 'thor-survivors', 'hearthside-life', 'swahn-chatt', 'krypta', 'kinora', 'tiny-dungeon', 'ashfall', 'kladd-text-editor'],
+  projects: [
+    { slug: 'kinora', repo: 'Kinora', kind: 'app', lang: 'Rust', accent: '#e879f9', updated: '2026-12-06',
+      shots: ['home', 'film', 'movies'] },
+    { slug: 'lodestone', repo: 'Lodestone', kind: 'browser', lang: 'Rust', accent: '#60a5fa', updated: '2026-12-06',
+      shots: ['pipeline'], link: { type: 'site', url: 'https://felixarvid2.github.io/Lodestone/' } },
+    { slug: 'ferrite', repo: 'Ferrite', kind: 'browser', lang: 'Rust', accent: '#818cf8', updated: '2026-12-06',
+      shots: ['window'] },
+    { slug: 'swahn-chatt', repo: 'swahn-chatt', kind: 'app', lang: 'Kotlin', accent: '#2dd4bf', updated: '2026-12-06',
+      shots: ['phones', 'tablet', 'media'], link: { type: 'download', url: GH + 'swahn-chatt/releases/latest' } },
+    { slug: 'html-spel', repo: 'Html-spel', kind: 'game', lang: 'HTML', accent: '#ffc46b', updated: '2026-12-05',
+      shots: ['apex-drift', 'site', 'aether-iron', 'ashen-crown', 'lyktbararen'], link: { type: 'play', url: 'https://felixarvid2.github.io/Html-spel/', lang: true } },
+    { slug: 'ashfall-fps', repo: 'ashfall-fps', kind: 'game', lang: 'TypeScript', accent: '#facc15', updated: '2026-12-04',
+      shots: ['arsenal', 'refinery'] },
+    { slug: 'test', repo: 'test', kind: 'tools', lang: 'HTML', accent: '#22d3ee', updated: '2026-12-02',
+      shots: ['workshop'], link: { type: 'site', url: 'https://felixarvid2.github.io/test/' } },
+    { slug: 'enchanted-wilds', repo: 'enchanted-wilds', kind: 'game', lang: 'TypeScript', accent: '#a3e635', updated: '2026-12-02',
+      shots: ['village', 'castle', 'swamp', 'combat', 'inventory'] },
+    { slug: 'claude-skills', repo: 'claude-skills', kind: 'tools', lang: 'Python', accent: '#e8875f', updated: '2026-12-02',
+      shots: ['skills'] },
+    { slug: 'kladd-text-editor', repo: 'kladd-text-editor', kind: 'app', lang: 'Rust', accent: '#7dd3fc', updated: '2026-12-02',
+      shots: ['dark', 'light'], link: { type: 'download', url: GH + 'kladd-text-editor/releases/latest' } },
+    { slug: 'krypta', repo: 'krypta', kind: 'game', lang: 'JavaScript', accent: '#f87171', updated: '2026-11-28',
+      shots: ['title', 'boss', 'cards'] },
+    { slug: 'hearthside-life', repo: 'Hearthside_life', kind: 'game', lang: 'TypeScript', accent: '#fdba74', updated: '2026-11-21',
+      shots: ['home', 'pond', 'spring', 'creator'], link: { type: 'download', url: GH + 'Hearthside_life/releases/latest' } },
+    { slug: 'ashfall', repo: 'Ashfall', kind: 'game', lang: 'TypeScript', accent: '#fb923c', updated: '2026-11-17',
+      shots: ['classes', 'bosses'], link: { type: 'download', url: GH + 'Ashfall/releases/latest' } },
+    { slug: 'thor-survivors', repo: 'thor-survivors', kind: 'game', lang: 'Java', accent: '#4ade80', updated: '2026-11-11',
+      shots: ['title', 'refinery', 'bastion', 'xenomant', 'mines'], link: { type: 'download', url: GH + 'thor-survivors/releases/latest' } },
+    { slug: 'tiny-dungeon', repo: 'tiny-dungeon', kind: 'game', lang: 'TypeScript', accent: '#c084fc', updated: '2026-11-11',
+      shots: ['hero', 'fights', 'menu'] },
+    { slug: 'cli-games', repo: 'cli-games', kind: 'game', lang: 'Python', accent: '#fbbf24', updated: '2026-10-31',
+      shots: ['terminals'] }
+  ],
+  filters: ['all', 'game', 'app', 'browser', 'tools']
+};
+
+/* =====================================================================
+   LANG  –  språkval och hjälpfunktioner
+   ===================================================================== */
+const LANG = { current: window.__siteLang === 'sv' ? 'sv' : 'en' };
+const t = (key) => TEXT[LANG.current][key] ?? TEXT.en[key];
+const projText = (slug) => TEXT[LANG.current].projects[slug];
+const shotUrl = (p, name) => `img/${p.slug}/${name}.jpg`;
+const repoUrl = (p) => GH + p.repo;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HEROES = CONFIG.featured.map((slug) => CONFIG.projects.find((p) => p.slug === slug));
+
+/* Huvudlänken: spela, webbsida, ladda ner, annars koden på GitHub */
+function mainLink(p) {
+  if (!p.link) return { type: 'code', url: repoUrl(p) };
+  const url = p.link.lang ? `${p.link.url}?lang=${LANG.current}` : p.link.url;
+  return { type: p.link.type, url };
+}
+function fmtDate(iso) {
+  return new Date(iso + 'T12:00:00').toLocaleDateString(LANG.current === 'sv' ? 'sv-SE' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+const isActive = (p) => (Date.now() - new Date(p.updated + 'T12:00:00').getTime()) / 864e5 <= CONFIG.activeDays;
+const langDot = (lang) => `<span class="ldot" style="background:${CONFIG.langColors[lang] || '#888'}"></span>`;
+
+const ICON = {
+  play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>',
+  site: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>',
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+  code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
+  ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  bot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M2 13v3M22 13v3"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.4 8.2 8 9 4.6-.8 8-4.6 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
+  layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5M3 17.5l9 5 9-5"/></svg>',
+  device: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="2"/><path d="M6 18h6M9 14v4"/><rect x="17" y="8" width="5" height="12" rx="1.5"/></svg>'
+};
+
+function badgesHtml(p) {
+  return isActive(p) ? `<span class="chip active">${esc(t('active'))}</span>` : '';
+}
+function mainBtn(p, cls) {
+  const l = mainLink(p);
+  return `<a class="btn ${cls}" href="${esc(l.url)}" data-kind="${l.type}">${ICON[l.type]}<span>${esc(t('open')[l.type])}</span></a>`;
+}
+
+/* =====================================================================
+   HERO  –  bildspel med utvalda projekt
+   ===================================================================== */
+const HERO = {
+  index: 0, timer: null, paused: false,
+  build() {
+    $('hero-slides').innerHTML = HEROES.map((p, i) =>
+      `<div class="hero-slide${i === 0 ? ' on' : ''}"><img src="${shotUrl(p, p.shots[0])}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}></div>`).join('');
+    $('picker').innerHTML = HEROES.map((p, i) =>
+      `<button class="pick" type="button" role="tab" data-i="${i}" style="--accent:${p.accent}"><img src="${shotUrl(p, p.shots[0])}" alt="" loading="lazy"><span></span><i></i></button>`).join('');
+    $('picker').addEventListener('click', (e) => { const b = e.target.closest('.pick'); if (b) this.show(+b.dataset.i, true); });
+    const hero = $('hero');
+    hero.style.setProperty('--slide', CONFIG.slideSeconds + 's');
+    hero.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') this.pause(true); });
+    hero.addEventListener('pointerleave', () => this.pause(false));
+    hero.addEventListener('focusin', () => this.pause(true));
+    hero.addEventListener('focusout', () => this.pause(false));
+    document.addEventListener('visibilitychange', () => this.pause(document.hidden));
+  },
+  render() {
+    const p = HEROES[this.index], tx = projText(p.slug);
+    $('hero').style.setProperty('--accent', p.accent);
+    $('hero-intro').textContent = t('heroIntro')(CONFIG.projects.length);
+    $('feat').innerHTML =
+      `<div class="feat-meta anim">${badgesHtml(p)}<span class="chip accent">${esc(tx.genre)}</span><span class="chip">${langDot(p.lang)}${esc(p.lang)}</span></div>` +
+      `<h1 class="anim">${esc(tx.name)}</h1>` +
+      `<p class="alt anim">felixarvid2/${esc(p.repo)}</p>` +
+      `<p class="pitch anim">${esc(tx.pitch)}</p>` +
+      `<div class="actions anim">${mainBtn(p, 'btn-main')}` +
+      `<a class="btn btn-ghost" href="#project-${p.slug}" data-goto="${p.slug}">${ICON.down}<span>${esc(t('details'))}</span></a></div>`;
+    document.querySelectorAll('.pick').forEach((b, i) => {
+      b.classList.toggle('on', i === this.index);
+      b.setAttribute('aria-selected', i === this.index);
+      b.querySelector('span').textContent = projText(HEROES[i].slug).name;
+    });
+  },
+  show(i, user) {
+    const n = HEROES.length;
+    this.index = (i + n) % n;
+    document.querySelectorAll('.hero-slide').forEach((s, k) => s.classList.toggle('on', k === this.index));
+    // starta om förloppsstapeln
+    const on = document.querySelectorAll('.pick')[this.index];
+    if (on) { on.classList.remove('on'); void on.offsetWidth; }
+    this.render();
+    if (user && on) on.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+    this.schedule();
+  },
+  schedule() {
+    clearTimeout(this.timer);
+    if (reduceMotion || this.paused) return;
+    this.timer = setTimeout(() => this.show(this.index + 1), CONFIG.slideSeconds * 1000);
+  },
+  pause(p) {
+    this.paused = p;
+    $('hero').classList.toggle('paused', p || reduceMotion);
+    if (p) clearTimeout(this.timer); else this.show(this.index);
+  }
+};
+
+/* =====================================================================
+   GRID  –  kort för alla projekt, filter på typ och språk
+   ===================================================================== */
+const GRID = {
+  kind: 'all', lang: null,
+  build() {
+    $('grid').innerHTML = CONFIG.projects.map((p) => `
+      <article class="card reveal" id="project-${p.slug}" data-slug="${p.slug}" style="--accent:${p.accent}">
+        <div class="shot">
+          ${p.shots.map((s, i) => `<img ${i === 0 ? `src="${shotUrl(p, s)}" class="on" loading="lazy"` : `data-src="${shotUrl(p, s)}"`} alt="">`).join('')}
+          ${p.shots.length > 1 ? `<div class="bars">${p.shots.map((_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div>` : ''}
+          <div class="badges"></div>
+        </div>
+        <div class="body">
+          <div class="genre"></div>
+          <h3><a class="title" href="${repoUrl(p)}"></a></h3>
+          <div class="alt">felixarvid2/${esc(p.repo)}</div>
+          <div class="updated">${langDot(p.lang)}<span>${esc(p.lang)}</span><span aria-hidden="true">·</span><span class="date"></span></div>
+          <p class="pitch"></p>
+          <div class="tags"></div>
+          <div class="card-foot">
+            <span class="main"></span>
+            <a class="more" href="${repoUrl(p)}">${ICON.ext}<span class="gh"></span></a>
+          </div>
+        </div>
+      </article>`).join('');
+    document.querySelectorAll('.card').forEach((c) => this.wireHover(c));
+    $('filters').addEventListener('click', (e) => { const b = e.target.closest('.filter'); if (b) this.set(b.dataset.f, this.lang); });
+    $('lang-list').addEventListener('click', (e) => { const b = e.target.closest('.lang'); if (b) this.set(this.kind, this.lang === b.dataset.l ? null : b.dataset.l); });
+  },
+  // Bläddra genom bilderna när muspekaren är över kortet
+  wireHover(card) {
+    const imgs = [...card.querySelectorAll('.shot img')], bars = [...card.querySelectorAll('.bars i')];
+    if (imgs.length < 2) return;
+    let i = 0, timer = null;
+    const go = (k) => {
+      i = k % imgs.length;
+      const img = imgs[i];
+      if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+      imgs.forEach((im, j) => im.classList.toggle('on', j === i));
+      bars.forEach((b, j) => b.classList.toggle('on', j === i));
+    };
+    card.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || reduceMotion) return;
+      imgs.forEach((im) => { if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } });
+      clearInterval(timer); timer = setInterval(() => go(i + 1), CONFIG.hoverMs);
+      setTimeout(() => { if (timer) go(i + 1); }, 350);
+    });
+    card.addEventListener('pointerleave', () => { clearInterval(timer); timer = null; go(0); });
+  },
+  render() {
+    CONFIG.projects.forEach((p) => {
+      const c = $('project-' + p.slug), tx = projText(p.slug), l = mainLink(p);
+      c.querySelector('.genre').textContent = tx.genre;
+      c.querySelector('.title').textContent = tx.name;
+      c.querySelector('.title').href = l.url;
+      c.querySelector('.pitch').textContent = tx.pitch;
+      c.querySelector('.date').textContent = t('updated')(fmtDate(p.updated));
+      c.querySelector('.tags').innerHTML = tx.tags.map((x) => `<span>${esc(x)}</span>`).join('');
+      c.querySelector('.badges').innerHTML = badgesHtml(p);
+      c.querySelector('.main').outerHTML = `<span class="main">${mainBtn(p, 'btn-main')}</span>`;
+      const more = c.querySelector('.more');
+      more.querySelector('.gh').textContent = t('github');
+      more.hidden = l.type === 'code';
+      c.querySelector('.shot img').alt = tx.name;
+    });
+    const kinds = t('kinds');
+    $('filters').innerHTML = CONFIG.filters.map((f) => {
+      const n = f === 'all' ? CONFIG.projects.length : CONFIG.projects.filter((p) => p.kind === f).length;
+      return `<button class="filter" type="button" data-f="${f}" aria-pressed="${f === this.kind}">${esc(kinds[f])}<small>${n}</small></button>`;
+    }).join('');
+    const langs = langCounts();
+    $('lang-bar').innerHTML = langs.map(([l, n]) => `<i data-l="${l}" style="flex:${n};background:${CONFIG.langColors[l]}"></i>`).join('');
+    $('lang-list').innerHTML = langs.map(([l, n]) =>
+      `<button class="lang" type="button" data-l="${l}" aria-pressed="${l === this.lang}">${langDot(l)}${esc(l)}<small>${n}</small></button>`).join('');
+  },
+  set(kind, lang) {
+    this.kind = kind; this.lang = lang;
+    let shown = 0;
+    CONFIG.projects.forEach((p) => {
+      const on = (kind === 'all' || p.kind === kind) && (!lang || p.lang === lang);
+      $('project-' + p.slug).classList.toggle('hidden', !on);
+      if (on) shown++;
+    });
+    $('empty').style.display = shown ? 'none' : 'block';
+    document.querySelectorAll('.filter').forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === kind));
+    document.querySelectorAll('.lang').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === lang));
+    $('lang-bar').classList.toggle('picked', !!lang);
+    document.querySelectorAll('.lang-bar i').forEach((b) => b.classList.toggle('on', b.dataset.l === lang));
+  }
+};
+
+function langCounts() {
+  const m = {};
+  CONFIG.projects.forEach((p) => { m[p.lang] = (m[p.lang] || 0) + 1; });
+  return Object.entries(m).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
+/* =====================================================================
+   UI  –  statisk text, språkbyte, övrigt
+   ===================================================================== */
+function renderStatic() {
+  document.title = t('docTitle');
+  document.documentElement.lang = LANG.current;
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll('[data-t-html]').forEach((el) => { el.innerHTML = t(el.dataset.tHtml); });
+  document.querySelectorAll('[data-t-title]').forEach((el) => { el.title = t(el.dataset.tTitle); });
+  document.querySelectorAll('[data-t-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.tAria)); });
+  const s = {
+    projects: CONFIG.projects.length,
+    games: CONFIG.projects.filter((p) => p.kind === 'game').length,
+    languages: langCounts().length,
+    platforms: CONFIG.platforms
+  };
+  $('stats').innerHTML = t('stats')(s).map(([b, x]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(x)}</span></div>`).join('');
+  $('features').innerHTML = t('features').map(([ico, h, p]) =>
+    `<div class="feature reveal in"><div class="ico">${ICON[ico]}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+}
+
+function renderAll() { renderStatic(); HERO.render(); GRID.render(); GRID.set(GRID.kind, GRID.lang); }
+
+function setLanguage(lang) {
+  LANG.current = lang === 'sv' ? 'sv' : 'en';
+  try { localStorage.setItem(CONFIG.langKey, LANG.current); } catch (e) { /* privat läge */ }
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang')) { url.searchParams.set('lang', LANG.current); history.replaceState(null, '', url); }
+  renderAll();
+}
+const toggleLanguage = () => setLanguage(LANG.current === 'sv' ? 'en' : 'sv');
+
+function goToCard(slug) {
+  const c = $('project-' + slug);
+  if (!c) return;
+  if (c.classList.contains('hidden')) GRID.set('all', null);
+  c.classList.add('in');
+  c.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+  c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+}
+
+function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || reduceMotion) { els.forEach((e) => e.classList.add('in')); return; }
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((e) => io.observe(e));
+}
+
+/* Bakgrund: långsamt stigande glöd i bärnsten och turkos */
+function initMotes() {
+  const cv = $('motes'), ctx = cv.getContext('2d');
+  let w = 0, h = 0, dpr = 1, motes = [], last = 0, running = true;
+  const spawn = (any) => ({
+    x: Math.random() * w, y: any ? Math.random() * h : h + 10,
+    r: 0.6 + Math.random() * 1.8, vy: 6 + Math.random() * 16, sway: Math.random() * 6.28,
+    hue: Math.random() < 0.6 ? '255,196,107' : '79,227,208', a: 0.25 + Math.random() * 0.5
+  });
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = cv.clientWidth; h = cv.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.round(Math.min(70, w * h / 22000));
+    motes = Array.from({ length: count }, () => spawn(true));
+  };
+  const draw = (dt) => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const m of motes) {
+      m.y -= m.vy * dt; m.sway += dt * 0.6; m.x += Math.sin(m.sway) * 6 * dt;
+      if (m.y < -10) Object.assign(m, spawn(false));
+      const fade = Math.min(1, m.y / (h * 0.25));
+      const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 6);
+      g.addColorStop(0, `rgba(${m.hue},${m.a * fade})`); g.addColorStop(1, `rgba(${m.hue},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 6, 0, 6.283); ctx.fill();
+    }
+  };
+  const loop = (now) => {
+    const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+    if (running) draw(dt);
+    requestAnimationFrame(loop);
+  };
+  resize();
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', () => { running = !document.hidden; });
+  if (reduceMotion) draw(0); else requestAnimationFrame(loop);
+}
+
+/* =====================================================================
+   START
+   ===================================================================== */
+HERO.build();
+GRID.build();
+renderAll();
+HERO.schedule();
+initReveal();
+initMotes();
+
+$('btn-lang').addEventListener('click', toggleLanguage);
+$('btn-random').addEventListener('click', () => {
+  const p = CONFIG.projects[Math.floor(Math.random() * CONFIG.projects.length)];
+  goToCard(p.slug);
+});
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-goto]');
+  if (a) { e.preventDefault(); goToCard(a.dataset.goto); }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (e.code === 'KeyL') toggleLanguage();
+  else if (e.target.closest && e.target.closest('#picker') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+    HERO.show(HERO.index + (e.key === 'ArrowRight' ? 1 : -1), true);
+    document.querySelectorAll('.pick')[HERO.index].focus();
+  }
+});
+const topBar = $('top');
+const onScroll = () => topBar.classList.toggle('solid', window.scrollY > 30);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// Felsökning och test
+window.__site = { TEXT, CONFIG, LANG, HERO, GRID, setLanguage, toggleLanguage };
+</script>
+</body>
+</html>
