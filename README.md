@@ -21,8 +21,8 @@ Alla publika repon på [github.com/felixarvid2](https://github.com/felixarvid2) 
 
 - privata repon,
 - forkar (anoxrtx, QindieGL, python-koans),
-- repon från nätverksteknikerutbildningen (nvt26-felix, Krabba-passet, krabba-spelet-rust, Grupparbete-python-,
-  python-exercises, lektionv3). Undantaget är Nätlabb (natlabb), som är ett eget program och därför är med,
+- repon från nätverksteknikerutbildningen (nvt26-felix, Grupparbete-python-, python-exercises, lektionv3).
+  Undantagen är Nätlabb (natlabb) och de två Krabba-spelen (Krabba-passet och krabba-spelet-rust), som är med,
 - profil-README:n (felixarvid2), den här sidan, och Ferrite-gecko, som i dag har samma innehåll som Lodestone.
 
 Repon som innehåller flera projekt visas som ett kort per projekt i stället för ett kort för hela repot:

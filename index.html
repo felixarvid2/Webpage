@@ -362,6 +362,8 @@ const TEXT = {
       'natlabb': { name: 'Nätlabb', genre: 'Network lab · Linux', pitch: 'Draw a network, much like in Cisco Packet Tracer, and it is built for real in the Linux kernel: namespaces, veth cables, bridges, Open vSwitch and VXLAN. Ping from a console, capture with tcpdump and watch the cables light up.', tags: ['Rust', 'egui', 'Open vSwitch', 'VXLAN', '.deb'] },
       'lfs': { name: 'AI-native Linux From Scratch', genre: 'Linux system · LFS 13.1', pitch: 'A Linux system built from source by LFS and BLFS, with a local AI agent at its core that can troubleshoot, set up the network, manage software and run the machine, behind polkit and btrfs snapshots.', tags: ['LFS', 'COSMIC', 'MCP', 'llama.cpp', 'lpkg'] },
       'piller-appen': { name: 'Piller-appen', genre: 'Medicine timer · Android', pitch: 'For when you have a cold and cannot remember your last painkiller. Tap the medicine you took, see how long to wait and get a notification when you may take it again, with daily limits.', tags: ['Kotlin', 'Jetpack Compose', 'notifications'] },
+      'krabba-passet': { name: 'Krabba-passet', genre: 'Network game · Browser', pitch: 'Start as a network technician at Nordvik, where "the Crab" breaks two things in the rack every week. Plug in the console cable, troubleshoot Cisco gear with real CLI commands and write the incident report. In 3D, HD-2D or 2D.', tags: ['three.js', 'Cisco CLI', 'HD-2D', 'offline'] },
+      'krabba-spelet-rust': { name: 'Krabba spelet', genre: 'Network game · Rust', pitch: 'A Rust port of the 2D part of Krabba-passet with its own small software-rendered engine. Fix what the Crab broke with real Cisco CLI commands, in the browser, on Linux or on Android.', tags: ['Rust', 'WebAssembly', 'Cisco CLI', 'Android'] },
       'kinora': { name: 'Kinora', genre: 'Media center · Desktop', pitch: 'A local-first media center. Play almost any file or stream with libmpv and turn your folders into a movie, TV and music library. No account, no cloud.', tags: ['Rust', 'Tauri 2', 'React', 'libmpv', 'SQLite'] },
       'lodestone': { name: 'Lodestone', genre: 'Browser engine · Rust', pitch: 'A new browser engine written from scratch. HTML and CSS parsing, the DOM, style, layout with flexbox and grid, and painting, all in this repository.', tags: ['Rust', 'tiny-skia', '2 300+ tests'] },
       'ferrite': { name: 'Ferrite', genre: 'Web browser · Linux', pitch: 'A desktop web browser with its own interface on top of Chromium: tabs, history, bookmarks, ad blocking, Proton Pass logins and AI control over MCP.', tags: ['Rust', 'CEF', 'SQLite', 'MCP'] },
@@ -424,6 +426,8 @@ const TEXT = {
       'natlabb': { name: 'Nätlabb', genre: 'Nätverkslabb · Linux', pitch: 'Rita ett nät, ungefär som i Cisco Packet Tracer, så byggs det på riktigt i Linux-kärnan: namnrymder, veth-kablar, bryggor, Open vSwitch och VXLAN. Pinga från en konsol, fånga trafik med tcpdump och se kablarna lysa.', tags: ['Rust', 'egui', 'Open vSwitch', 'VXLAN', '.deb'] },
       'lfs': { name: 'AI-native Linux From Scratch', genre: 'Linuxsystem · LFS 13.1', pitch: 'Ett Linuxsystem byggt från källkod enligt LFS och BLFS, med en lokal AI-agent i centrum som felsöker, ställer in nätverket, sköter programmen och administrerar datorn, bakom polkit och btrfs-ögonblicksbilder.', tags: ['LFS', 'COSMIC', 'MCP', 'llama.cpp', 'lpkg'] },
       'piller-appen': { name: 'Piller-appen', genre: 'Medicintimer · Android', pitch: 'För när du är förkyld och inte minns när du tog den senaste Alvedonen. Tryck på medicinen du tog, se hur länge du ska vänta och få en notis när du får ta den igen, med dygnsgräns.', tags: ['Kotlin', 'Jetpack Compose', 'notiser'] },
+      'krabba-passet': { name: 'Krabba-passet', genre: 'Nätverksspel · Webbläsare', pitch: 'Bli nätverkstekniker på Nordvik, där "Krabban" har sönder två saker i racket varje vecka. Koppla in konsolkabeln, felsök Cisco-utrustningen med riktiga CLI-kommandon och skriv felrapporten. I 3D, HD-2D eller 2D.', tags: ['three.js', 'Cisco-CLI', 'HD-2D', 'offline'] },
+      'krabba-spelet-rust': { name: 'Krabba spelet', genre: 'Nätverksspel · Rust', pitch: 'En Rust-port av 2D-delen av Krabba-passet med en egen liten spelmotor som ritar i mjukvara. Laga det Krabban förstört med riktiga Cisco-kommandon, i webbläsaren, på Linux eller på Android.', tags: ['Rust', 'WebAssembly', 'Cisco-CLI', 'Android'] },
       'kinora': { name: 'Kinora', genre: 'Mediacenter · Skrivbord', pitch: 'Ett mediacenter som körs lokalt. Spela nästan vilken fil eller ström som helst med libmpv och gör om dina mappar till ett bibliotek med film, tv och musik. Inget konto, inget moln.', tags: ['Rust', 'Tauri 2', 'React', 'libmpv', 'SQLite'] },
       'lodestone': { name: 'Lodestone', genre: 'Webbläsarmotor · Rust', pitch: 'En ny webbläsarmotor skriven från grunden. Tolkning av HTML och CSS, DOM, stil, layout med flexbox och grid samt ritning, allt i det här repot.', tags: ['Rust', 'tiny-skia', '2 300+ tester'] },
       'ferrite': { name: 'Ferrite', genre: 'Webbläsare · Linux', pitch: 'En webbläsare för skrivbordet med eget gränssnitt ovanpå Chromium: flikar, historik, bokmärken, reklamblockering, inloggning med Proton Pass och AI-styrning via MCP.', tags: ['Rust', 'CEF', 'SQLite', 'MCP'] },
@@ -456,7 +460,7 @@ const TEXT = {
 
 /* =====================================================================
    CONFIG  –  projekten (senast uppdaterade först, men de i pinned allra först), bilder och länkar
-   Privata repon, forkar och repon från utbildningen är inte med (utom Nätlabb). Repon med flera
+   Privata repon, forkar och repon från utbildningen är inte med (utom Nätlabb och Krabba-spelen). Repon med flera
    projekt (Html-spel, test, cli-games) visas som ett kort per projekt.
    ===================================================================== */
 const GH = 'https://github.com/felixarvid2/';
@@ -470,7 +474,7 @@ const CONFIG = {
   // Ordningen i bildspelet (de mest bildstarka först)
   // Visas först, i den här ordningen, både bland korten och i bildspelet
   pinned: ['kladd-text-editor', 'kinora', 'lodestone'],
-  featured: ['enchanted-wilds', 'aether-iron', 'apex-drift', 'thor-survivors', 'hearthside-life', 'ashen-crown', 'signal-lost', 'natlabb', 'swahn-chatt', 'krypta', 'lyktbararen', 'tiny-dungeon', 'ashfall'],
+  featured: ['enchanted-wilds', 'aether-iron', 'apex-drift', 'thor-survivors', 'hearthside-life', 'ashen-crown', 'signal-lost', 'natlabb', 'krabba-passet', 'swahn-chatt', 'krypta', 'lyktbararen', 'tiny-dungeon', 'ashfall'],
   projects: [
     { slug: 'lodestone', repo: 'Lodestone', kind: 'browser', lang: 'Rust', accent: '#60a5fa', updated: '2026-12-21',
       shots: ['pipeline'], link: { type: 'site', url: 'https://felixarvid2.github.io/Lodestone/' } },
@@ -514,6 +518,8 @@ const CONFIG = {
       shots: ['screenshot', 'portal', 'bana2', 'bana3'], link: { type: 'play', url: 'https://felixarvid2.github.io/Html-spel/lyktbararen/', lang: true } },
     { slug: 'krypta', repo: 'krypta', kind: 'game', lang: 'JavaScript', accent: '#f87171', updated: '2026-11-28',
       shots: ['title', 'boss', 'cards'] },
+    { slug: 'krabba-spelet-rust', repo: 'krabba-spelet-rust', kind: 'game', lang: 'Rust', accent: '#fb7185', updated: '2026-11-22',
+      shots: ['world', 'console', 'menu'], link: { type: 'download', url: GH + 'krabba-spelet-rust/releases/latest' } },
     { slug: 'xteink-epub', repo: 'test', dir: 'xteink-epub', kind: 'tools', lang: 'Python', accent: '#cbd5e1', updated: '2026-11-19',
       shots: ['convert'] },
     { slug: 'ashfall', repo: 'Ashfall', kind: 'game', lang: 'TypeScript', accent: '#fb923c', updated: '2026-11-17',
@@ -522,6 +528,8 @@ const CONFIG = {
       shots: ['title', 'refinery', 'bastion', 'xenomant', 'mines'], link: { type: 'download', url: GH + 'thor-survivors/releases/latest' } },
     { slug: 'tiny-dungeon', repo: 'tiny-dungeon', kind: 'game', lang: 'TypeScript', accent: '#c084fc', updated: '2026-11-11',
       shots: ['hero', 'fights', 'menu'] },
+    { slug: 'krabba-passet', repo: 'Krabba-passet', kind: 'game', lang: 'JavaScript', accent: '#f97316', updated: '2026-11-11',
+      shots: ['hd2d', '3d', '2d', 'terminal'], link: { type: 'download', url: GH + 'Krabba-passet/releases/latest' } },
     { slug: 'coriolis', repo: 'cli-games', dir: 'coriolis', kind: 'game', lang: 'Python', accent: '#4ade80', updated: '2026-10-31',
       shots: ['flight'] },
     { slug: 'fartvakt', repo: 'test', dir: 'fartvakt', kind: 'app', lang: 'Python', accent: '#38bdf8', updated: '2026-10-30',
