@@ -116,7 +116,50 @@ ${(() => { const n = read('claude-skills/list.txt').trim().split('\n'); const co
       <pre class="mono" style="padding:22px 24px;font-size:17px;line-height:1.75;color:#cbd5e1"><span style="color:#22d3ee">$</span> xteink-epub book.epub
 <span style="color:#64748b">  images → baseline JPEG, 480×800, grey</span>
 <span style="color:#64748b">  fonts, CSS and table of contents checked</span>
-<span style="color:#a3e635">✓</span> book.xteink.epub</pre></div>` }
+<span style="color:#a3e635">✓</span> book.xteink.epub</pre></div>` },
+  // Nätlabb: skärmbilderna från repot är 1400×900, så de läggs i ett fönster
+  'natlabb/build': { a: '#3fe0b0', b: '#a855f7', bg: '#05100d', html: `
+    <div class="win" style="left:170px;top:40px;width:940px;height:638px"><div class="bar"><i></i><i></i><i></i><span>Nätlabb — 02a.json</span></div>
+      <img src="${img('natlabb/skarmbild.png')}" style="display:block;width:940px"></div>` },
+  'natlabb/welcome': { a: '#3fe0b0', b: '#0ea5e9', bg: '#05100d', html: `
+    <div class="win" style="left:170px;top:40px;width:940px;height:638px"><div class="bar"><i></i><i></i><i></i><span>Nätlabb</span></div>
+      <img src="${img('natlabb/valkommen.png')}" style="display:block;width:940px"></div>` },
+  // LFS: arkitekturen ur README:n och agentens panel i COSMIC (docs/bilder/cosmic-applet-ai.png)
+  'lfs/agent': { a: '#22d3ee', b: '#a3e635', bg: '#05090c', html: `
+    <div class="win" style="left:60px;top:200px;width:720px;height:350px"><div class="bar"><i></i><i></i><i></i><span>docs/arkitektur.md</span></div>
+      <pre class="mono" style="padding:24px 26px;font-size:15.5px;line-height:1.7;color:#cbd5e1"><span style="color:#22d3ee">COSMIC (Wayland)</span>: launcher, panel-applet, polkit
+        <span style="color:#64748b">│ ACP</span>
+<span style="color:#a3e635">goose serve</span>  ──►  Anthropic / OpenAI-compatible /
+                local llama.cpp (RTX 5060)
+        <span style="color:#64748b">│ MCP</span>
+MCP servers: systemd · packages · network
+             hardware · snapshot · actions
+        <span style="color:#64748b">│ polkit + risk classes + btrfs snapshots</span>
+<span style="color:#fbbf24">LFS 13.1 + BLFS</span> · Linux 7.3 + NVIDIA open modules</pre></div>
+    <div class="card" style="left:840px;top:40px;width:400px;height:640px;background:#1b1b1b"><img src="${img('lfs/cosmic-applet-ai.png')}" style="object-fit:contain"></div>
+    <div class="mono" style="position:absolute;left:62px;top:155px;font-size:15px;color:#22d3ee;letter-spacing:.2em">AI-NATIVE LINUX FROM SCRATCH</div>` },
+  // Piller-appen: ritad efter kortet i MainActivity.kt (mörkt tema, samma färger och texter)
+  'piller-appen/phone': { a: '#80d4d6', b: '#ffb74d', bg: '#061010', html: `
+    <style>.scr{background:#191c1c;border-radius:26px;height:600px;padding:20px 14px;font-family:Roboto,Inter,system-ui,sans-serif;color:#e0e3e2}
+    .top{font-size:22px;padding:6px 6px 16px}.med{background:#282b2b;border-radius:12px;padding:16px;margin-bottom:12px}
+    .med h5{font-size:20px;font-weight:500}.med small{display:block;font-size:12px;color:#bec8c8;margin-top:2px}
+    .big{font-size:23px;font-weight:600;margin-top:12px}.prog{height:4px;border-radius:2px;background:#4a3a24;margin:8px 0 2px}.prog i{display:block;height:4px;width:46%;border-radius:2px;background:#ffb74d}
+    .meta{font-size:13.5px;color:#bec8c8;margin-top:6px}.btns{display:flex;gap:8px;margin-top:12px}
+    .btns b{flex:1;height:40px;border-radius:20px;background:#80d4d6;color:#003738;font-size:14px;font-weight:500;display:grid;place-items:center}
+    .btns u{text-decoration:none;height:40px;padding:0 16px;border-radius:20px;border:1px solid #899392;color:#80d4d6;font-size:14px;display:grid;place-items:center}
+    .note{position:absolute;left:750px;top:180px;width:420px;border-radius:22px;background:#2b2f2f;border:1px solid rgba(255,255,255,.12);padding:18px 20px;box-shadow:0 30px 60px -20px #000;font-family:Roboto,Inter,system-ui,sans-serif}
+    .note small{color:#9aa5a5;font-size:13px}.note p{font-size:18px;margin-top:6px;color:#eef3f3}</style>
+    <div class="phone" style="left:380px;top:50px;width:340px"><div class="scr">
+      <div class="top">Piller-appen</div>
+      <div class="med"><h5>Paracetamol</h5><small>Minst 4 h mellan doser · högst 4 per dygn</small>
+        <div class="big" style="color:#ffb74d">Vänta 2 h 14 min</div><div style="font-size:15px">Kan tas igen kl 15:42</div>
+        <div class="prog"><i></i></div><div class="meta">Senast kl 11:42 · 2 av 4 doser senaste dygnet</div>
+        <div class="btns"><b>Jag tog en nu</b><u>Annan tid</u></div></div>
+      <div class="med"><h5>Ipren</h5><small>Minst 4 h mellan doser · högst 3 per dygn</small>
+        <div class="big" style="color:#81c784">Kan tas nu</div>
+        <div class="btns"><b>Jag tog en nu</b><u>Annan tid</u></div></div>
+    </div></div>
+    <div class="note"><small>Piller-appen · nu</small><p>Nu kan du ta Paracetamol igen</p></div>` }
 };
 
 (async () => {
