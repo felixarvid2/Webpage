@@ -109,7 +109,7 @@ const check = (ok, msg, extra) => {
   check(en.main.includes('https://felixarvid2.github.io/Html-spel/apex-drift/?lang=en'), 'Html-spelen öppnas på samma språk');
 
   // Repon med flera projekt visas som ett kort per projekt, inte som hela repot
-  for (const [repo, n] of [['Html-spel', 7], ['test', 4], ['cli-games', 2]]) {
+  for (const [repo, n] of [['Html-spel', 8], ['test', 4], ['cli-games', 2]]) {
     const parts = cfg.projects.filter((p) => p.repo === repo);
     check(parts.length === n && parts.every((p) => p.dir || p.file), `${repo}: ${n} kort, ett per projekt`, parts.map((p) => p.slug));
   }

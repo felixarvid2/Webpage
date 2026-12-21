@@ -358,6 +358,10 @@ const TEXT = {
     footNote: 'All projects are public on GitHub. Press <kbd>L</kbd> for Swedish.',
     footProfile: 'GitHub profile', footSource: 'Source of this page', footTop: 'Back to top',
     projects: {
+      'signal-lost': { name: 'Signal Lost', genre: 'Horror · First person', pitch: 'Night in a foggy spruce forest around an abandoned relay station. Track down three jammers with a flashlight and a signal meter while something between the trees hunts by sound and light.', tags: ['three.js', 'Web Audio', 'one HTML file', 'stealth'] },
+      'natlabb': { name: 'Nätlabb', genre: 'Network lab · Linux', pitch: 'Draw a network, much like in Cisco Packet Tracer, and it is built for real in the Linux kernel: namespaces, veth cables, bridges, Open vSwitch and VXLAN. Ping from a console, capture with tcpdump and watch the cables light up.', tags: ['Rust', 'egui', 'Open vSwitch', 'VXLAN', '.deb'] },
+      'lfs': { name: 'AI-native Linux From Scratch', genre: 'Linux system · LFS 13.1', pitch: 'A Linux system built from source by LFS and BLFS, with a local AI agent at its core that can troubleshoot, set up the network, manage software and run the machine, behind polkit and btrfs snapshots.', tags: ['LFS', 'COSMIC', 'MCP', 'llama.cpp', 'lpkg'] },
+      'piller-appen': { name: 'Piller-appen', genre: 'Medicine timer · Android', pitch: 'For when you have a cold and cannot remember your last painkiller. Tap the medicine you took, see how long to wait and get a notification when you may take it again, with daily limits.', tags: ['Kotlin', 'Jetpack Compose', 'notifications'] },
       'kinora': { name: 'Kinora', genre: 'Media center · Desktop', pitch: 'A local-first media center. Play almost any file or stream with libmpv and turn your folders into a movie, TV and music library. No account, no cloud.', tags: ['Rust', 'Tauri 2', 'React', 'libmpv', 'SQLite'] },
       'lodestone': { name: 'Lodestone', genre: 'Browser engine · Rust', pitch: 'A new browser engine written from scratch. HTML and CSS parsing, the DOM, style, layout with flexbox and grid, and painting, all in this repository.', tags: ['Rust', 'tiny-skia', '2 300+ tests'] },
       'ferrite': { name: 'Ferrite', genre: 'Web browser · Linux', pitch: 'A desktop web browser with its own interface on top of Chromium: tabs, history, bookmarks, ad blocking, Proton Pass logins and AI control over MCP.', tags: ['Rust', 'CEF', 'SQLite', 'MCP'] },
@@ -416,6 +420,10 @@ const TEXT = {
     footNote: 'Alla projekt är öppna på GitHub. Tryck <kbd>L</kbd> för engelska.',
     footProfile: 'GitHub-profilen', footSource: 'Källkoden till sidan', footTop: 'Till toppen',
     projects: {
+      'signal-lost': { name: 'Signal Lost', genre: 'Skräck · Förstaperson', pitch: 'Natt i en dimmig granskog runt en övergiven relästation. Leta upp tre störsändare med ficklampa och signalmätare medan något mellan träden jagar efter ljud och ljus.', tags: ['three.js', 'Web Audio', 'en HTML-fil', 'smyg'] },
+      'natlabb': { name: 'Nätlabb', genre: 'Nätverkslabb · Linux', pitch: 'Rita ett nät, ungefär som i Cisco Packet Tracer, så byggs det på riktigt i Linux-kärnan: namnrymder, veth-kablar, bryggor, Open vSwitch och VXLAN. Pinga från en konsol, fånga trafik med tcpdump och se kablarna lysa.', tags: ['Rust', 'egui', 'Open vSwitch', 'VXLAN', '.deb'] },
+      'lfs': { name: 'AI-native Linux From Scratch', genre: 'Linuxsystem · LFS 13.1', pitch: 'Ett Linuxsystem byggt från källkod enligt LFS och BLFS, med en lokal AI-agent i centrum som felsöker, ställer in nätverket, sköter programmen och administrerar datorn, bakom polkit och btrfs-ögonblicksbilder.', tags: ['LFS', 'COSMIC', 'MCP', 'llama.cpp', 'lpkg'] },
+      'piller-appen': { name: 'Piller-appen', genre: 'Medicintimer · Android', pitch: 'För när du är förkyld och inte minns när du tog den senaste Alvedonen. Tryck på medicinen du tog, se hur länge du ska vänta och få en notis när du får ta den igen, med dygnsgräns.', tags: ['Kotlin', 'Jetpack Compose', 'notiser'] },
       'kinora': { name: 'Kinora', genre: 'Mediacenter · Skrivbord', pitch: 'Ett mediacenter som körs lokalt. Spela nästan vilken fil eller ström som helst med libmpv och gör om dina mappar till ett bibliotek med film, tv och musik. Inget konto, inget moln.', tags: ['Rust', 'Tauri 2', 'React', 'libmpv', 'SQLite'] },
       'lodestone': { name: 'Lodestone', genre: 'Webbläsarmotor · Rust', pitch: 'En ny webbläsarmotor skriven från grunden. Tolkning av HTML och CSS, DOM, stil, layout med flexbox och grid samt ritning, allt i det här repot.', tags: ['Rust', 'tiny-skia', '2 300+ tester'] },
       'ferrite': { name: 'Ferrite', genre: 'Webbläsare · Linux', pitch: 'En webbläsare för skrivbordet med eget gränssnitt ovanpå Chromium: flikar, historik, bokmärken, reklamblockering, inloggning med Proton Pass och AI-styrning via MCP.', tags: ['Rust', 'CEF', 'SQLite', 'MCP'] },
@@ -448,7 +456,7 @@ const TEXT = {
 
 /* =====================================================================
    CONFIG  –  projekten (senast uppdaterade först, men de i pinned allra först), bilder och länkar
-   Privata repon, forkar och repon från utbildningen är inte med. Repon med flera
+   Privata repon, forkar och repon från utbildningen är inte med (utom Nätlabb). Repon med flera
    projekt (Html-spel, test, cli-games) visas som ett kort per projekt.
    ===================================================================== */
 const GH = 'https://github.com/felixarvid2/';
@@ -462,16 +470,30 @@ const CONFIG = {
   // Ordningen i bildspelet (de mest bildstarka först)
   // Visas först, i den här ordningen, både bland korten och i bildspelet
   pinned: ['kladd-text-editor', 'kinora', 'lodestone'],
-  featured: ['enchanted-wilds', 'aether-iron', 'apex-drift', 'thor-survivors', 'hearthside-life', 'ashen-crown', 'swahn-chatt', 'krypta', 'lyktbararen', 'tiny-dungeon', 'ashfall'],
+  featured: ['enchanted-wilds', 'aether-iron', 'apex-drift', 'thor-survivors', 'hearthside-life', 'ashen-crown', 'signal-lost', 'natlabb', 'swahn-chatt', 'krypta', 'lyktbararen', 'tiny-dungeon', 'ashfall'],
   projects: [
-    { slug: 'kinora', repo: 'Kinora', kind: 'app', lang: 'Rust', accent: '#e879f9', updated: '2026-12-06',
-      shots: ['home', 'film', 'movies'] },
-    { slug: 'lodestone', repo: 'Lodestone', kind: 'browser', lang: 'Rust', accent: '#60a5fa', updated: '2026-12-06',
+    { slug: 'lodestone', repo: 'Lodestone', kind: 'browser', lang: 'Rust', accent: '#60a5fa', updated: '2026-12-21',
       shots: ['pipeline'], link: { type: 'site', url: 'https://felixarvid2.github.io/Lodestone/' } },
-    { slug: 'ferrite', repo: 'Ferrite', kind: 'browser', lang: 'Rust', accent: '#818cf8', updated: '2026-12-06',
+    { slug: 'signal-lost', repo: 'Html-spel', dir: 'signal-lost', kind: 'game', lang: 'HTML', accent: '#f43f5e', updated: '2026-12-21',
+      shots: ['screenshot', 'hunt', 'title'], link: { type: 'play', url: 'https://felixarvid2.github.io/Html-spel/signal-lost/', lang: true } },
+    { slug: 'kladd-text-editor', repo: 'kladd-text-editor', kind: 'app', lang: 'Rust', accent: '#7dd3fc', updated: '2026-12-14',
+      shots: ['dark', 'light'], link: { type: 'download', url: GH + 'kladd-text-editor/releases/latest' } },
+    { slug: 'ferrite', repo: 'Ferrite', kind: 'browser', lang: 'Rust', accent: '#818cf8', updated: '2026-12-13',
       shots: ['window'] },
+    { slug: 'natlabb', repo: 'natlabb', kind: 'app', lang: 'Rust', accent: '#3fe0b0', updated: '2026-12-13',
+      shots: ['build', 'welcome'], link: { type: 'download', url: GH + 'natlabb/releases/latest' } },
+    { slug: 'hearthside-life', repo: 'Hearthside_life', kind: 'game', lang: 'TypeScript', accent: '#fdba74', updated: '2026-12-12',
+      shots: ['home', 'pond', 'spring', 'creator'], link: { type: 'download', url: GH + 'Hearthside_life/releases/latest' } },
+    { slug: 'lfs', repo: 'LFS', kind: 'tools', lang: 'Python', accent: '#22d3ee', updated: '2026-12-12',
+      shots: ['agent'] },
+    { slug: 'kinora', repo: 'Kinora', kind: 'app', lang: 'Rust', accent: '#e879f9', updated: '2026-12-10',
+      shots: ['home', 'film', 'movies'] },
+    { slug: 'piller-appen', repo: 'Piller-appen', kind: 'app', lang: 'Kotlin', accent: '#80d4d6', updated: '2026-12-08',
+      shots: ['phone'], link: { type: 'download', url: GH + 'Piller-appen/releases/latest' } },
     { slug: 'swahn-chatt', repo: 'swahn-chatt', kind: 'app', lang: 'Kotlin', accent: '#2dd4bf', updated: '2026-12-06',
       shots: ['phones', 'tablet', 'media'], link: { type: 'download', url: GH + 'swahn-chatt/releases/latest' } },
+    { slug: 'claude-skills', repo: 'claude-skills', kind: 'tools', lang: 'Python', accent: '#e8875f', updated: '2026-12-06',
+      shots: ['skills'] },
     { slug: 'apex-drift', repo: 'Html-spel', dir: 'apex-drift', kind: 'game', lang: 'HTML', accent: '#ff7ab0', updated: '2026-12-05',
       shots: ['screenshot', 'city', 'frost', 'title'], link: { type: 'play', url: 'https://felixarvid2.github.io/Html-spel/apex-drift/', lang: true } },
     { slug: 'aether-iron', repo: 'Html-spel', dir: 'aether-iron', kind: 'game', lang: 'HTML', accent: '#e2b467', updated: '2026-12-05',
@@ -482,10 +504,6 @@ const CONFIG = {
       shots: ['screenshot', 'camp', 'forest', 'boss-orynfall', 'boss-malgrith'], link: { type: 'play', url: 'https://felixarvid2.github.io/Html-spel/ashen-crown/', lang: true } },
     { slug: 'enchanted-wilds', repo: 'enchanted-wilds', kind: 'game', lang: 'TypeScript', accent: '#a3e635', updated: '2026-12-02',
       shots: ['village', 'castle', 'swamp', 'combat', 'inventory'] },
-    { slug: 'claude-skills', repo: 'claude-skills', kind: 'tools', lang: 'Python', accent: '#e8875f', updated: '2026-12-02',
-      shots: ['skills'] },
-    { slug: 'kladd-text-editor', repo: 'kladd-text-editor', kind: 'app', lang: 'Rust', accent: '#7dd3fc', updated: '2026-12-02',
-      shots: ['dark', 'light'], link: { type: 'download', url: GH + 'kladd-text-editor/releases/latest' } },
     { slug: 'bastion-protocol', repo: 'Html-spel', dir: 'bastion-protocol', kind: 'game', lang: 'HTML', accent: '#55e0ff', updated: '2026-12-02',
       shots: ['screenshot'], link: { type: 'play', url: 'https://felixarvid2.github.io/Html-spel/bastion-protocol/', lang: true } },
     { slug: 'cinder-brass', repo: 'Html-spel', dir: 'cinder-brass', kind: 'game', lang: 'HTML', accent: '#ff8a4c', updated: '2026-12-02',
@@ -496,8 +514,6 @@ const CONFIG = {
       shots: ['screenshot', 'portal', 'bana2', 'bana3'], link: { type: 'play', url: 'https://felixarvid2.github.io/Html-spel/lyktbararen/', lang: true } },
     { slug: 'krypta', repo: 'krypta', kind: 'game', lang: 'JavaScript', accent: '#f87171', updated: '2026-11-28',
       shots: ['title', 'boss', 'cards'] },
-    { slug: 'hearthside-life', repo: 'Hearthside_life', kind: 'game', lang: 'TypeScript', accent: '#fdba74', updated: '2026-11-21',
-      shots: ['home', 'pond', 'spring', 'creator'], link: { type: 'download', url: GH + 'Hearthside_life/releases/latest' } },
     { slug: 'xteink-epub', repo: 'test', dir: 'xteink-epub', kind: 'tools', lang: 'Python', accent: '#cbd5e1', updated: '2026-11-19',
       shots: ['convert'] },
     { slug: 'ashfall', repo: 'Ashfall', kind: 'game', lang: 'TypeScript', accent: '#fb923c', updated: '2026-11-17',

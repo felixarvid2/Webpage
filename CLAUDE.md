@@ -2,7 +2,7 @@
 
 The website at https://felixarvid2.github.io/Webpage/ (GitHub Pages from `main`): one `index.html` that shows every
 public project on github.com/felixarvid2, one card per project. Read `README.md` for which repos are left out
-(private repos, forks, coursework from the network technician education) and how repos that hold several
+(private repos, forks, coursework from the network technician education, except Nätlabb) and how repos that hold several
 projects are split into one card per project.
 
 - **Language:** English is the default; Swedish is an option (the SV/EN button, the `L` key and `?lang=sv`, saved
