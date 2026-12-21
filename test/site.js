@@ -78,9 +78,11 @@ const check = (ok, msg, extra) => {
 
   // Projekt som ska vara borta: privata repon, forkar och utbildningens repon
   const repos = cfg.projects.map((p) => p.repo.toLowerCase());
-  const banned = ['nvt26-felix', 'krabba-passet', 'krabba-spelet-rust', 'grupparbete-python-', 'python-exercises', 'lektionv3',
+  const banned = ['nvt26-felix', 'grupparbete-python-', 'python-exercises', 'lektionv3',
     'assets', 'apis', 'freespace-html', 'eget-repo', 'swahn-chat', 'rea', 'gsrecomp', 'anoxrtx', 'qindiegl', 'python-koans'];
   check(!repos.some((r) => banned.includes(r)), 'inga privata repon, forkar eller kursrepon', repos.filter((r) => banned.includes(r)));
+  // Undantagen från utbildningen: Nätlabb och de två Krabba-spelen
+  check(['natlabb', 'krabba-passet', 'krabba-spelet-rust'].every((r) => repos.includes(r)), 'Nätlabb och Krabba-spelen är med');
   // Kursprojekt inne i test-repot (Nordviks nät, VLAN-verktyget) och dubbletten av Tiny Dungeon är inte med
   const dirs = cfg.projects.filter((p) => p.repo === 'test').map((p) => p.dir || p.file);
   check(!dirs.some((d) => ['nordvik', 'vlan-tool-rs', 'tiny-dungeon', 'assets', 'Claude'].includes(d)), 'inga kursprojekt eller dubbletter ur test', dirs);
@@ -131,9 +133,9 @@ const check = (ok, msg, extra) => {
   await page.click('.lang[data-l="Rust"]');
   vis = await page.$$eval('.card:not(.hidden)', (c) => c.map((x) => x.dataset.slug));
   check(vis.length === cfg.projects.filter((p) => p.lang === 'Rust').length, 'språkfiltret visar Rust-projekten', vis);
-  await page.click('.filter[data-f="game"]');
+  await page.click('.filter[data-f="tools"]');
   vis = await page.$$eval('.card:not(.hidden)', (c) => c.length);
-  check(vis === 0 && await page.isVisible('#empty'), 'spel i Rust: tom lista med meddelande');
+  check(vis === 0 && await page.isVisible('#empty'), 'verktyg i Rust: tom lista med meddelande');
   await page.click('.lang[data-l="Rust"]');
   await page.click('.filter[data-f="all"]');
   check((await page.$$('.card.hidden')).length === 0, 'filtren går att nollställa');
