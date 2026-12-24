@@ -20,10 +20,10 @@ så bläddrar det mellan projektets bilder.
 Alla publika repon på [github.com/felixarvid2](https://github.com/felixarvid2) utom:
 
 - privata repon,
-- forkar (anoxrtx, QindieGL, python-koans),
+- forkar (anoxrtx, QindieGL, python-koans, tailremote-linux-client),
 - repon från nätverksteknikerutbildningen (nvt26-felix, Grupparbete-python-, python-exercises, lektionv3).
   Undantagen är Nätlabb (natlabb) och de två Krabba-spelen (Krabba-passet och krabba-spelet-rust), som är med,
-- profil-README:n (felixarvid2), den här sidan, och Ferrite-gecko, som i dag har samma innehåll som Lodestone.
+- profil-README:n (felixarvid2) och den här sidan.
 
 Repon som innehåller flera projekt visas som ett kort per projekt i stället för ett kort för hela repot:
 
@@ -31,6 +31,8 @@ Repon som innehåller flera projekt visas som ett kort per projekt i stället f�
 |---|---|
 | Html-spel | Apex Drift, Aether & Iron, Ashen Crown, Bastion Protocol, Cinder & Brass, FRACTURE, Lyktbäraren, Signal Lost |
 | test | Rune, Dungeon Dice Deluxe, Fartvakt, xteink-epub (inte Nordviks nät och VLAN-verktyget, som hör till utbildningen, och inte kopian av Tiny Dungeon, som har ett eget repo) |
+| LFS-programs | Skärmbild, Bildvisare, Urklippshistorik, Musik, Miniräknare |
+| kinora-plugins | Open Streams |
 | cli-games | CINDERSPIRE, CORIOLIS |
 
 Ett sådant projekt får `dir` (mappen) eller `file` (filen) i `CONFIG.projects`, så att kortet visar sökvägen och

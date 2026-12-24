@@ -79,7 +79,7 @@ const check = (ok, msg, extra) => {
   // Projekt som ska vara borta: privata repon, forkar och utbildningens repon
   const repos = cfg.projects.map((p) => p.repo.toLowerCase());
   const banned = ['nvt26-felix', 'grupparbete-python-', 'python-exercises', 'lektionv3',
-    'assets', 'apis', 'freespace-html', 'eget-repo', 'swahn-chat', 'rea', 'gsrecomp', 'anoxrtx', 'qindiegl', 'python-koans'];
+    'assets', 'apis', 'freespace-html', 'eget-repo', 'swahn-chat', 'rea', 'gsrecomp', 'anoxrtx', 'qindiegl', 'python-koans', 'tailremote-linux-client'];
   check(!repos.some((r) => banned.includes(r)), 'inga privata repon, forkar eller kursrepon', repos.filter((r) => banned.includes(r)));
   // Undantagen från utbildningen: Nätlabb och de två Krabba-spelen
   check(['natlabb', 'krabba-passet', 'krabba-spelet-rust'].every((r) => repos.includes(r)), 'Nätlabb och Krabba-spelen är med');
@@ -111,7 +111,7 @@ const check = (ok, msg, extra) => {
   check(en.main.includes('https://felixarvid2.github.io/Html-spel/apex-drift/?lang=en'), 'Html-spelen öppnas på samma språk');
 
   // Repon med flera projekt visas som ett kort per projekt, inte som hela repot
-  for (const [repo, n] of [['Html-spel', 8], ['test', 4], ['cli-games', 2]]) {
+  for (const [repo, n] of [['Html-spel', 8], ['LFS-programs', 5], ['test', 4], ['cli-games', 2], ['kinora-plugins', 1]]) {
     const parts = cfg.projects.filter((p) => p.repo === repo);
     check(parts.length === n && parts.every((p) => p.dir || p.file), `${repo}: ${n} kort, ett per projekt`, parts.map((p) => p.slug));
   }
@@ -128,7 +128,7 @@ const check = (ok, msg, extra) => {
   // Filter: typ och språk
   await page.click('.filter[data-f="browser"]');
   let vis = await page.$$eval('.card:not(.hidden)', (c) => c.map((x) => x.dataset.slug));
-  check(vis.length === 2 && vis.includes('lodestone') && vis.includes('ferrite'), 'filtret Browsers visar två webbläsare', vis);
+  check([...vis].sort().join() === 'ferrite,javascript-lodestone,lodestone', 'filtret Browsers visar webbläsarna och JavaScript-motorn', vis);
   await page.click('.filter[data-f="all"]');
   await page.click('.lang[data-l="Rust"]');
   vis = await page.$$eval('.card:not(.hidden)', (c) => c.map((x) => x.dataset.slug));

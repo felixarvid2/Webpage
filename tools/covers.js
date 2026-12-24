@@ -35,6 +35,12 @@ const BASE = `
 const cardRow = (items, { top, h, w, gap, left }) => items.map(([src, label, rot = 0], i) =>
   `<div class="card" style="left:${left + i * (w + gap)}px;top:${top}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg)"><img src="${img(src)}"><b>${label}</b></div>`).join('');
 
+// Ett fönster med egen ram. Marginalen runt fönstret (t, r, b, l i råbildens pixlar) klipps bort.
+const shot = (src, srcW, w, [t, r, b, l], pos = 'left:50%;top:50%;transform:translate(-50%,-50%)', round = 32) => {
+  const k = w / srcW;
+  return `<div style="position:absolute;${pos};filter:drop-shadow(0 30px 45px rgba(0,0,0,.75))"><img src="${img(src)}" style="display:block;width:${w}px;clip-path:inset(${[t, r, b, l].map((v) => (v * k).toFixed(1) + 'px').join(' ')} round ${(round * k).toFixed(1)}px)"></div>`;
+};
+
 const COVERS = {
   'tiny-dungeon/hero': { a: '#a855f7', b: '#f59e0b', bg: '#0e0a1a', html: `
     <div class="card" style="left:50px;top:93px;width:1180px;height:534px;border-radius:20px"><img src="${img('tiny-dungeon/hero.png')}"></div>` },
@@ -139,27 +145,54 @@ MCP servers: systemd · packages · network
     <div class="card" style="left:840px;top:40px;width:400px;height:640px;background:#1b1b1b"><img src="${img('lfs/cosmic-applet-ai.png')}" style="object-fit:contain"></div>
     <div class="mono" style="position:absolute;left:62px;top:155px;font-size:15px;color:#22d3ee;letter-spacing:.2em">AI-NATIVE LINUX FROM SCRATCH</div>` },
   // Piller-appen: ritad efter kortet i MainActivity.kt (mörkt tema, samma färger och texter)
-  'piller-appen/phone': { a: '#80d4d6', b: '#ffb74d', bg: '#061010', html: `
-    <style>.scr{background:#191c1c;border-radius:26px;height:600px;padding:20px 14px;font-family:Roboto,Inter,system-ui,sans-serif;color:#e0e3e2}
-    .top{font-size:22px;padding:6px 6px 16px}.med{background:#282b2b;border-radius:12px;padding:16px;margin-bottom:12px}
-    .med h5{font-size:20px;font-weight:500}.med small{display:block;font-size:12px;color:#bec8c8;margin-top:2px}
-    .big{font-size:23px;font-weight:600;margin-top:12px}.prog{height:4px;border-radius:2px;background:#4a3a24;margin:8px 0 2px}.prog i{display:block;height:4px;width:46%;border-radius:2px;background:#ffb74d}
-    .meta{font-size:13.5px;color:#bec8c8;margin-top:6px}.btns{display:flex;gap:8px;margin-top:12px}
-    .btns b{flex:1;height:40px;border-radius:20px;background:#80d4d6;color:#003738;font-size:14px;font-weight:500;display:grid;place-items:center}
-    .btns u{text-decoration:none;height:40px;padding:0 16px;border-radius:20px;border:1px solid #899392;color:#80d4d6;font-size:14px;display:grid;place-items:center}
-    .note{position:absolute;left:750px;top:180px;width:420px;border-radius:22px;background:#2b2f2f;border:1px solid rgba(255,255,255,.12);padding:18px 20px;box-shadow:0 30px 60px -20px #000;font-family:Roboto,Inter,system-ui,sans-serif}
-    .note small{color:#9aa5a5;font-size:13px}.note p{font-size:18px;margin-top:6px;color:#eef3f3}</style>
-    <div class="phone" style="left:380px;top:50px;width:340px"><div class="scr">
-      <div class="top">Piller-appen</div>
-      <div class="med"><h5>Paracetamol</h5><small>Minst 4 h mellan doser · högst 4 per dygn</small>
-        <div class="big" style="color:#ffb74d">Vänta 2 h 14 min</div><div style="font-size:15px">Kan tas igen kl 15:42</div>
-        <div class="prog"><i></i></div><div class="meta">Senast kl 11:42 · 2 av 4 doser senaste dygnet</div>
-        <div class="btns"><b>Jag tog en nu</b><u>Annan tid</u></div></div>
-      <div class="med"><h5>Ipren</h5><small>Minst 4 h mellan doser · högst 3 per dygn</small>
-        <div class="big" style="color:#81c784">Kan tas nu</div>
-        <div class="btns"><b>Jag tog en nu</b><u>Annan tid</u></div></div>
-    </div></div>
-    <div class="note"><small>Piller-appen · nu</small><p>Nu kan du ta Paracetamol igen</p></div>` }
+  'piller-appen/phones': { a: '#80d4d6', b: '#ffb74d', bg: '#061010', html: `
+    <div class="phone" style="left:350px;top:46px;width:285px;transform:rotate(-4deg)"><img src="${img('Piller-appen/morkt.png')}"></div>
+    <div class="phone" style="left:660px;top:46px;width:285px;transform:rotate(4deg)"><img src="${img('Piller-appen/ljust.png')}"></div>` },
+  'fickserver/phones': { a: '#ffb63d', b: '#5fd39a', bg: '#0d1210', html: `
+    <div class="phone" style="left:225px;top:92px;width:262px;transform:rotate(-5deg)"><img src="${img('Android-server/server.png')}"></div>
+    <div class="phone" style="left:793px;top:92px;width:262px;transform:rotate(5deg)"><img src="${img('Android-server/docker.png')}"></div>
+    <div class="phone" style="left:500px;top:46px;width:280px"><img src="${img('Android-server/hem.png')}"></div>` },
+  'fickserver/internet': { a: '#5fd39a', b: '#ffb63d', bg: '#0d1210', html: `
+    <div class="phone" style="left:350px;top:46px;width:285px;transform:rotate(-4deg)"><img src="${img('Android-server/hem.png')}"></div>
+    <div class="phone" style="left:660px;top:46px;width:285px;transform:rotate(4deg)"><img src="${img('Android-server/internet.png')}"></div>` },
+  // De fem programmen i LFS-programs: fönstren har egna ramar och hörn
+  'lfs-screenshot/editor': { a: '#22d3ee', b: '#f43f5e', bg: '#070b0d', html: shot('LFS-programs/skarmbild.png', 1640, 980, [20, 20, 24, 20]) },
+  'lfs-viewer/window': { a: '#a3e635', b: '#e879f9', bg: '#070b0d', html: shot('LFS-programs/bildvisare.jpg', 1660, 980, [19, 24, 25, 24]) },
+  'lfs-clipboard/history': { a: '#38bdf8', b: '#818cf8', bg: '#070b0d', html: shot('LFS-programs/urklipp.png', 1320, 750, [20, 20, 20, 20]) },
+  'lfs-music/album': { a: '#2dd4bf', b: '#0ea5e9', bg: '#070b0d', html: shot('LFS-programs/musik.png', 1660, 980, [19, 24, 25, 24]) },
+  'lfs-calc/calculator': { a: '#fbbf24', b: '#22d3ee', bg: '#070b0d', html:
+    shot('LFS-programs/startprogram.png', 1520, 690, [36, 40, 24, 40], 'left:60px;top:190px') +
+    shot('LFS-programs/raknare.png', 940, 480, [19, 24, 25, 24], 'left:745px;top:74px') },
+  // Siffrorna kommer från docs/GATE1.md i JavaScript-lodestone (Octane, 2026-12-22)
+  'javascript-lodestone/octane': { a: '#f1e05a', b: '#60a5fa', bg: '#0a0a07', html: `
+    <style>.row{display:grid;grid-template-columns:150px 1fr;align-items:center;height:49px;font-size:18px;color:#c9cfdd}
+    .row div{display:flex;align-items:center;gap:12px;font-weight:700;color:#fff}.row i{display:block;height:20px;border-radius:0 4px 4px 0;background:#f1e05a}</style>
+    <div class="ghost" style="right:20px;bottom:-70px;font-size:330px">JS</div>
+    <div class="win" style="left:70px;top:110px;width:480px;height:330px"><div class="bar"><i></i><i></i><i></i><span>qjs</span></div>
+    <pre class="mono" style="padding:22px;font-size:17px;line-height:1.75;color:#c9d1d9"><span style="color:#8b949e">$</span> cargo build --release
+<span style="color:#8b949e">$</span> qjs -e <span style="color:#a5d6ff">'console.log(1 + 1)'</span>
+2
+<span style="color:#8b949e">$</span> cargo test --workspace</pre></div>
+    <div style="position:absolute;left:610px;top:104px;width:600px">
+      <div style="font-size:26px;font-weight:800">Octane, times faster than Boa</div>
+      <div style="font-size:15px;color:#98a1b5;margin:6px 0 20px">Boa 0.22.0 = 1 · six of 17 programs · measured 2026-12-22</div>
+      ${[['RegExp', 10.42], ['EarleyBoyer', 9.07], ['DeltaBlue', 7.62], ['Crypto', 7.46], ['Richards', 5.56], ['Box2D', 4.02]].map(([n, v]) => `<div class="row">${n}<div><i style="width:${v * 34}px"></i>${v.toFixed(1)}×</div></div>`).join('')}
+    </div>` },
+  'open-streams/addon': { a: '#e879f9', b: '#22d3ee', bg: '#0c0710', html: `
+    <style>.cat{position:absolute;width:250px;height:150px;border-radius:16px;padding:20px;border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;justify-content:flex-end;font-size:21px;font-weight:700;box-shadow:0 30px 60px -20px #000}
+    .cat small{font-weight:500;font-size:14px;color:rgba(255,255,255,.75);margin-top:4px}</style>
+    <div class="ghost" style="left:40px;top:-40px;font-size:230px">STREAMS</div>
+    <div class="win" style="left:70px;top:210px;width:560px;height:330px"><div class="bar"><i></i><i></i><i></i><span>plugins/open-streams</span></div>
+    <pre class="mono" style="padding:22px;font-size:17px;line-height:1.75;color:#c9d1d9"><span style="color:#8b949e">$</span> npm install
+<span style="color:#8b949e">$</span> npm start
+
+<span style="color:#e879f9">manifest</span>  http://127.0.0.1:8787/manifest.json
+<span style="color:#e879f9">source</span>    Internet Archive
+<span style="color:#e879f9">quality</span>   4K · 1080p · 720p · 480p</pre></div>
+    <div class="cat" style="left:690px;top:210px;background:linear-gradient(135deg,#a21caf,#4c1d95)">Popular Movies<small>open film collections</small></div>
+    <div class="cat" style="left:960px;top:210px;background:linear-gradient(135deg,#0e7490,#1e3a8a)">Newest Movies<small>hand-checked open films</small></div>
+    <div class="cat" style="left:690px;top:390px;background:linear-gradient(135deg,#be185d,#7c2d12)">Popular Series<small>with every episode</small></div>
+    <div class="cat" style="left:960px;top:390px;background:linear-gradient(135deg,#4338ca,#0f766e)">Newest Series<small>newest first</small></div>` }
 };
 
 (async () => {
